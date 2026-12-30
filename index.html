@@ -1,1604 +1,358 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="TorrideX is developing a plasma-assisted thermionic conversion core for persistent autonomous power. The current program is advancing through non-radioactive laboratory validation.">
-    <title>TorrideX | Persistent Power Conversion</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg: #f4f7fa;
-            --panel: #ffffff;
-            --panel-soft: #eef5fa;
-            --ink: #142033;
-            --muted: #526174;
-            --line: #d5dee7;
-            --blue: #026fb8;
-            --blue-dark: #074f80;
-            --orange: #d85a0b;
-            --green: #2b7a4b;
-            --amber: #9a6700;
-            --red: #b42318;
-            --nvidia: #76b900;
-            --shadow: 0 18px 45px rgba(15, 39, 64, 0.08);
-            --radius: 18px;
-            --max: 1320px;
-            --font: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            --tech: "Orbitron", var(--font);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--bg);
-            color: var(--ink);
-            font-family: var(--font);
-            line-height: 1.65;
-            overflow-x: hidden;
-        }
-
-        a { color: inherit; }
-
-        img { display: block; max-width: 100%; }
-
-        .container {
-            width: min(var(--max), calc(100% - 64px));
-            margin: 0 auto;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: var(--blue);
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .eyebrow::before {
-            content: "";
-            width: 26px;
-            height: 2px;
-            background: currentColor;
-        }
-
-        h1, h2, h3 {
-            color: var(--ink);
-            line-height: 1.15;
-        }
-
-        h1 {
-            max-width: 1240px;
-            margin: 18px auto 24px;
-            font-family: var(--tech);
-            font-size: clamp(2.6rem, 4vw, 3.9rem);
-            font-weight: 600;
-            letter-spacing: -0.018em;
-            text-transform: uppercase;
-            line-height: 1.06;
-            text-wrap: balance;
-        }
-
-        h1 span {
-            display: block;
-        }
-
-        h2 {
-            max-width: 1120px;
-            margin: 14px 0 18px;
-            font-family: var(--tech);
-            font-size: clamp(1.75rem, 2.55vw, 2.45rem);
-            font-weight: 600;
-            letter-spacing: -0.014em;
-            line-height: 1.12;
-            text-transform: uppercase;
-            text-wrap: balance;
-        }
-
-        h3 {
-            margin-bottom: 10px;
-            font-size: 1.15rem;
-        }
-
-        p { color: var(--muted); }
-
-        section {
-            padding: 78px 0;
-            border-bottom: 1px solid rgba(18, 40, 61, 0.07);
-        }
-
-        #problem,
-        #validation,
-        #technology,
-        #applications,
-        #team {
-            background: #ffffff;
-        }
-
-        .section-intro {
-            max-width: 820px;
-            margin-bottom: 36px;
-            font-size: 1.03rem;
-            line-height: 1.72;
-        }
-
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(213, 222, 231, 0.92);
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(14px);
-        }
-
-        .nav-inner {
-            min-height: 72px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 22px;
-        }
-
-        .logo {
-            text-decoration: none;
-            font-family: var(--tech);
-            font-size: 1.4rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-        }
-
-        .logo span { color: var(--blue); }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 24px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: #29384a;
-            text-decoration: none;
-            font-size: 0.84rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-
-        .nav-links a:hover { color: var(--blue); }
-
-        .button-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .button {
-            min-height: 46px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 11px 18px;
-            border: 1px solid var(--blue);
-            border-radius: 8px;
-            background: transparent;
-            color: var(--blue);
-            cursor: pointer;
-            font-family: var(--font);
-            font-size: 0.86rem;
-            font-weight: 700;
-            letter-spacing: 0.035em;
-            text-decoration: none;
-            text-transform: uppercase;
-            transition: 0.2s ease;
-        }
-
-        .button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(2, 111, 184, 0.14);
-        }
-
-        .button.primary {
-            background: var(--blue);
-            color: white;
-        }
-
-        .button.dark {
-            border-color: var(--ink);
-            background: var(--ink);
-            color: white;
-        }
-
-        .hero {
-            min-height: clamp(720px, 86vh, 860px);
-            display: flex;
-            align-items: center;
-            padding: 80px 0 64px;
-            text-align: center;
-            background:
-                radial-gradient(circle at 50% 5%, rgba(2, 111, 184, 0.14), transparent 35%),
-                linear-gradient(180deg, #ffffff 0%, #f4f7fa 100%);
-        }
-
-        .hero-copy {
-            max-width: 850px;
-            margin: 0 auto 20px;
-            font-size: clamp(1rem, 1.45vw, 1.14rem);
-            line-height: 1.72;
-        }
-
-        .status-strip {
-            width: min(1020px, 100%);
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            margin: 42px auto 0;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, 0.88);
-            box-shadow: var(--shadow);
-            overflow: hidden;
-            text-align: left;
-        }
-
-        .status-strip > div {
-            padding: 20px;
-            border-right: 1px solid var(--line);
-        }
-
-        .status-strip > div:last-child { border-right: 0; }
-
-        .status-label {
-            display: block;
-            margin-bottom: 4px;
-            color: var(--muted);
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-
-        .status-value {
-            color: var(--ink);
-            font-weight: 700;
-        }
-
-        .badge-row {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 18px;
-        }
-
-        .badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            padding: 7px 10px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.82);
-            color: #36475a;
-            font-size: 0.73rem;
-            font-weight: 700;
-            letter-spacing: 0.055em;
-            text-transform: uppercase;
-        }
-
-        .badge.patent { border-color: rgba(216, 90, 11, 0.4); color: var(--orange); }
-        .badge.inception { border-color: rgba(118, 185, 0, 0.5); color: #3d6800; }
-
-        .grid-2, .grid-3, .grid-4 {
-            display: grid;
-            gap: 26px;
-        }
-
-        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-        .card {
-            min-width: 0;
-            padding: 28px;
-            border: 1px solid rgba(197, 209, 221, 0.92);
-            border-radius: var(--radius);
-            background: var(--panel);
-            box-shadow: 0 10px 28px rgba(15, 39, 64, 0.045);
-        }
-
-        .card.emphasis {
-            border-color: rgba(2, 111, 184, 0.35);
-            background: linear-gradient(145deg, #ffffff, #f1f8fc);
-        }
-
-        .card p:last-child { margin-bottom: 0; }
-
-        .problem-quote {
-            margin: 0 0 30px;
-            color: var(--ink);
-            font-family: var(--tech);
-            font-size: clamp(1.45rem, 3vw, 2.4rem);
-            line-height: 1.28;
-        }
-
-        .check-list {
-            display: grid;
-            gap: 12px;
-            margin-top: 16px;
-            list-style: none;
-        }
-
-        .check-list li {
-            position: relative;
-            padding-left: 25px;
-            color: var(--muted);
-        }
-
-        .check-list li::before {
-            content: "—";
-            position: absolute;
-            left: 0;
-            color: var(--blue);
-            font-weight: 700;
-        }
-
-        .stage-panel {
-            padding: 32px;
-            border-left: 5px solid var(--blue);
-            border-radius: 0 var(--radius) var(--radius) 0;
-            background: white;
-            box-shadow: var(--shadow);
-        }
-
-        .stage-panel strong { color: var(--ink); }
-
-        .metric-row {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            margin-top: 26px;
-        }
-
-        .metric {
-            padding: 18px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            background: var(--panel-soft);
-        }
-
-        .metric small {
-            display: block;
-            margin-bottom: 5px;
-            color: var(--muted);
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-        }
-
-        .metric strong {
-            color: var(--ink);
-            font-size: 1rem;
-        }
-
-        .dashboard-wrap {
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: white;
-            box-shadow: var(--shadow);
-            overflow-x: auto;
-        }
-
-        .dashboard {
-            width: 100%;
-            min-width: 820px;
-            border-collapse: collapse;
-        }
-
-        .dashboard th, .dashboard td {
-            padding: 16px 18px;
-            border-bottom: 1px solid var(--line);
-            text-align: left;
-            vertical-align: top;
-        }
-
-        .dashboard th {
-            background: #edf4f8;
-            color: #314154;
-            font-size: 0.74rem;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-        }
-
-        .dashboard tr:last-child td { border-bottom: 0; }
-
-        .status {
-            display: inline-flex;
-            flex-wrap: wrap;
-            white-space: normal;
-            max-width: 100%;
-            padding: 5px 9px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            line-height: 1.25;
-        }
-
-        .status.complete { background: #e7f5ec; color: var(--green); }
-        .status.progress { background: #e8f2fa; color: var(--blue-dark); }
-        .status.planned { background: #fff4da; color: var(--amber); }
-        .status.pending { background: #fbeae8; color: var(--red); }
-        .status.future { background: #eef0f3; color: #596476; }
-
-        .success-criterion {
-            margin-top: 24px;
-            padding: 24px;
-            border: 1px solid rgba(2, 111, 184, 0.35);
-            border-radius: var(--radius);
-            background: linear-gradient(145deg, #f4fbff, #ffffff);
-        }
-
-        .success-criterion h3 { color: var(--blue-dark); }
-
-        .evidence-card {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
-        .evidence-title {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .evidence-caption {
-            padding-top: 13px;
-            border-top: 1px solid var(--line);
-            color: #6b7787;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.055em;
-            text-transform: uppercase;
-        }
-
-        .flow {
-            counter-reset: conversion-step;
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            align-items: stretch;
-            gap: 16px;
-            margin: 34px 0;
-        }
-
-        .flow-step {
-            counter-increment: conversion-step;
-            position: relative;
-            min-width: 0;
-            min-height: 132px;
-            display: grid;
-            place-items: center;
-            padding: 42px 18px 20px;
-            border: 1px solid rgba(2, 111, 184, 0.30);
-            border-radius: 13px;
-            background: linear-gradient(145deg, #ffffff, #f5faff);
-            color: var(--blue-dark);
-            text-align: center;
-            font-size: 0.84rem;
-            font-weight: 750;
-            line-height: 1.42;
-            box-shadow: 0 8px 22px rgba(15, 39, 64, 0.035);
-        }
-
-        .flow-step::before {
-            content: counter(conversion-step, decimal-leading-zero);
-            position: absolute;
-            top: 14px;
-            left: 16px;
-            color: var(--blue);
-            font-family: var(--tech);
-            font-size: 0.67rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-        }
-
-        .flow-arrow { display: none; }
-
-        .product-card {
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            padding: 0;
-        }
-
-        .product-image {
-            flex: 0 0 320px;
-            width: 100%;
-            height: 320px;
-            min-height: 320px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-            border-bottom: 1px solid var(--line);
-            background:
-                radial-gradient(circle at 50% 45%, #ffffff 0%, #f2f7fa 78%);
-            overflow: hidden;
-        }
-
-        .product-image img {
-            display: block;
-            width: auto;
-            height: auto;
-            max-width: 100%;
-            max-height: 100%;
-            margin: 0 auto;
-            object-fit: contain;
-            object-position: center;
-        }
-
-        .product-body { padding: 28px; }
-
-        .product-kicker {
-            display: block;
-            margin-bottom: 7px;
-            color: var(--blue);
-            font-size: 0.74rem;
-            font-weight: 800;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
-        }
-
-
-        .card h3 {
-            font-size: 1.12rem;
-            font-weight: 700;
-            line-height: 1.22;
-        }
-
-        .card p,
-        .card li {
-            font-size: 0.97rem;
-        }
-
-        .evidence-card {
-            height: 100%;
-        }
-
-        .product-card {
-            height: 100%;
-        }
-
-        .product-body {
-            flex: 1 1 auto;
-            min-height: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            height: auto;
-        }
-
-        .product-body p {
-            margin-bottom: 0;
-        }
-
-        .product-body .evidence-caption {
-            margin-top: auto;
-        }
-
-        .economics {
-            padding: 34px;
-            border-radius: var(--radius);
-            background: var(--ink);
-            color: white;
-        }
-
-        .economics h2, .economics h3 { color: white; }
-        .economics p { color: #d5e0eb; }
-
-        .economics-grid {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 30px;
-            align-items: center;
-        }
-
-        .formula {
-            padding: 22px;
-            border: 1px solid rgba(255,255,255,0.18);
-            border-radius: 12px;
-            background: rgba(255,255,255,0.06);
-            color: white;
-            font-family: var(--tech);
-            font-size: 1rem;
-            line-height: 1.55;
-        }
-
-        .platform-stack {
-            display: grid;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .stack-row {
-            display: grid;
-            grid-template-columns: 175px 1fr;
-            gap: 18px;
-            padding: 13px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .stack-row:last-child { border-bottom: 0; }
-        .stack-row strong { color: var(--ink); }
-
-        .warning-note {
-            margin-top: 20px;
-            padding: 18px;
-            border-left: 4px solid var(--orange);
-            background: #fff7f0;
-            color: #6c4b35;
-            font-size: 0.9rem;
-        }
-
-        .engineering-flow {
-            width: min(760px, 100%);
-            display: grid;
-            justify-items: center;
-            gap: 7px;
-            margin: 34px auto;
-        }
-
-        .engineering-node {
-            width: min(520px, 100%);
-            display: grid;
-            grid-template-columns: 46px 1fr;
-            align-items: center;
-            gap: 14px;
-            padding: 15px 18px;
-            border: 1px solid rgba(2, 111, 184, 0.32);
-            border-radius: 11px;
-            background: linear-gradient(145deg, #ffffff, #f2f8fc);
-            box-shadow: 0 7px 18px rgba(15, 39, 64, 0.04);
-        }
-
-        .engineering-node span {
-            display: grid;
-            place-items: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
-            background: var(--blue);
-            color: #ffffff;
-            font-size: 0.74rem;
-            font-weight: 800;
-        }
-
-        .engineering-node strong {
-            color: var(--ink);
-            font-size: 0.95rem;
-            letter-spacing: 0.02em;
-        }
-
-        .engineering-arrow {
-            color: var(--blue);
-            font-size: 1.2rem;
-            font-weight: 800;
-            line-height: 1;
-        }
-
-        .engineering-status-card {
-            border-top: 4px solid var(--blue);
-        }
-
-        .engineering-status-grid .engineering-status-card:nth-child(2) {
-            border-top-color: var(--amber);
-        }
-
-        .engineering-status-grid .engineering-status-card:nth-child(3) {
-            border-top-color: #6b7280;
-        }
-
-        .engineering-metrics .metric strong {
-            font-size: 0.92rem;
-            line-height: 1.4;
-        }
-
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
-            gap: 38px;
-            align-items: start;
-        }
-
-        .contact-form {
-            padding: 28px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            background: white;
-            box-shadow: var(--shadow);
-        }
-
-        .contact-form label {
-            display: block;
-            margin: 0 0 6px;
-            color: #314154;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .contact-form input,
-        .contact-form select,
-        .contact-form textarea {
-            width: 100%;
-            margin-bottom: 15px;
-            padding: 13px 14px;
-            border: 1px solid var(--line);
-            border-radius: 8px;
-            background: #f8fafc;
-            color: var(--ink);
-            font: inherit;
-        }
-
-        .contact-form input:focus,
-        .contact-form select:focus,
-        .contact-form textarea:focus {
-            border-color: var(--blue);
-            outline: 0;
-            box-shadow: 0 0 0 3px rgba(2, 111, 184, 0.11);
-        }
-
-        .form-status {
-            min-height: 20px;
-            margin-top: 13px;
-            color: var(--muted);
-            text-align: center;
-            font-size: 0.86rem;
-        }
-
-        footer {
-            padding: 48px 0;
-            background: #ffffff;
-            text-align: center;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            margin: 18px 0;
-        }
-
-        .footer-links a {
-            color: var(--muted);
-            font-size: 0.86rem;
-            text-decoration: none;
-        }
-
-        .legal-copy {
-            max-width: 900px;
-            margin: 12px auto 0;
-            color: #788594;
-            font-size: 0.74rem;
-            line-height: 1.5;
-        }
-
-
-        @media (max-width: 1380px) and (min-width: 1101px) {
-            .container {
-                width: min(var(--max), calc(100% - 48px));
-            }
-
-            h1 {
-                font-size: clamp(2.6rem, 4vw, 3.55rem);
-            }
-        }
-
-        @media (min-width: 981px) {
-            h1 span { white-space: nowrap; }
-        }
-
-        @media (max-width: 1100px) {
-            .nav-links { display: none; }
-            .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .metric-row { grid-template-columns: repeat(2, 1fr); }
-            .contact-grid, .economics-grid { grid-template-columns: 1fr; }
-            .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .product-image {
-                flex-basis: 280px;
-                height: 280px;
-                min-height: 280px;
-            }
-        }
-
-        @media (max-width: 680px) {
-            .container { width: min(var(--max), calc(100% - 26px)); }
-            section { padding: 64px 0; }
-            .hero {
-                min-height: auto;
-                padding: 62px 0 54px;
-            }
-            .nav-inner { min-height: 64px; }
-            .nav .button { display: none; }
-            .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
-            .flow { grid-template-columns: 1fr; }
-            .flow-step { min-height: 112px; }
-            .product-image {
-                flex-basis: 240px;
-                height: 240px;
-                min-height: 240px;
-                padding: 14px;
-            }
-            .status-strip { grid-template-columns: 1fr; }
-            .status-strip > div {
-                border-right: 0;
-                border-bottom: 1px solid var(--line);
-            }
-            .status-strip > div:last-child { border-bottom: 0; }
-            .metric-row { grid-template-columns: 1fr; }
-            .stack-row { grid-template-columns: 1fr; gap: 4px; }
-            .card, .stage-panel, .economics, .contact-form { padding: 22px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TorrideX develops plasma-assisted thermionic power conversion. Explore our numerical checks and plans for an electrically heated bench test.">
+  <meta name="theme-color" content="#08121e">
+  <title>TorrideX | Persistent Power Conversion</title>
+  <link rel="canonical" href="https://torridex.com/">
+  <meta property="og:title" content="TorrideX | Persistent Power Conversion">
+  <meta property="og:description" content="Direct conversion of heat to DC power for hard-to-service systems. Explore the concept, numerical evidence and first planned experiment.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://torridex.com/">
+  <meta property="og:image" content="https://torridex.com/assets/T_Power.png">
+  <meta property="og:image:alt" content="Concept render of the TorrideX Mission configuration">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <noscript><style>.motion-row,.art-window canvas,.switcher,.play,.timeline,.rule,.menutoggle{display:none}.art-window noscript{display:block}.render{cursor:default}.enlarge{display:none}</style></noscript>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/motion.js" defer></script>
 </head>
-<body>
-    <nav class="nav" aria-label="Primary navigation">
-        <div class="container nav-inner">
-            <a class="logo" href="#top" aria-label="TorrideX home">TORRIDE<span>X</span></a>
-            <ul class="nav-links">
-                <li><a href="#stage">Stage</a></li>
-                <li><a href="#validation">Validation</a></li>
-                <li><a href="#technology">Technology</a></li>
-                <li><a href="#pathways">Pathways</a></li>
-                <li><a href="#platform">Simulation</a></li>
-            </ul>
-            <a class="button" href="#contact">Contact</a>
-        </div>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav class="wrap bar" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="TorrideX home">TORRIDE<span>X</span></a>
+      <button id="menu" class="menutoggle" type="button" aria-expanded="false" aria-controls="primary"><span class="hamburger" aria-hidden="true"></span><span class="sr">Menu</span></button>
+      <div class="links" id="primary">
+        <a href="#technology">Technology</a>
+        <a href="#validation">Validation</a>
+        <a href="#platform">Simulation</a>
+        <a href="#pathways">Pathways</a>
+        <a href="#team">About</a>
+      </div>
+      <a class="contact-link" href="#contact">Contact</a>
     </nav>
-
-    <main id="top">
-        <section class="hero">
-            <div class="container">
-                <div class="badge-row">
-                    <span class="badge patent">Selected platform elements subject to pending U.S. patent applications</span>
-                    <span class="badge inception">Member of NVIDIA Inception</span>
-                </div>
-
-                <span class="eyebrow">Plasma-assisted thermionic conversion</span>
-                <h1>
-                    <span>Persistent power for</span>
-                    <span>systems that are hard to service</span>
-                </h1>
-                <p class="hero-copy">
-                    TorrideX is developing a conversion core intended to transform persistent heat sources into continuous electricity for remote, autonomous and mission-critical systems.
-                </p>
-                <p class="hero-copy">
-                    The current program is advancing through <strong>non-radioactive laboratory validation</strong>.
-                </p>
-
-                <div class="button-row">
-                    <a class="button primary" href="#validation">View validation program</a>
-                    <a class="button" href="#contact">Request public technical brief</a>
-                    <a class="button dark" href="#contact">Discuss partnership</a>
-                </div>
-
-                <div class="status-strip" aria-label="Development status">
-                    <div>
-                        <span class="status-label">Current stage</span>
-                        <span class="status-value">Early laboratory validation</span>
-                    </div>
-                    <div>
-                        <span class="status-label">Current hardware path</span>
-                        <span class="status-value">Non-radioactive planar test stand</span>
-                    </div>
-                    <div>
-                        <span class="status-label">Primary gate</span>
-                        <span class="status-value">Repeatable net electrical output</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="problem">
-            <div class="container">
-                <span class="eyebrow">Customer problem</span>
-                <h2>Service logistics can cost more than the electricity</h2>
-                <p class="problem-quote">“The electricity may be inexpensive. Reaching the equipment is not.”</p>
-
-                <div class="grid-2">
-                    <div class="card emphasis">
-                        <h3>Where conventional power becomes expensive</h3>
-                        <ul class="check-list">
-                            <li>Remote battery replacement requires travel, vessels, aircraft or specialist labor.</li>
-                            <li>Fuel delivery creates recurring logistics, storage and maintenance burdens.</li>
-                            <li>Solar availability can be constrained by darkness, dust, weather, latitude or concealment.</li>
-                            <li>Downtime can interrupt monitoring, communications, safety functions or data continuity.</li>
-                        </ul>
-                    </div>
-
-                    <div class="card">
-                        <h3>Where TorrideX is intended to fit</h3>
-                        <p>
-                            TorrideX is not positioned as a substitute for grid electricity, consumer batteries or ordinary backup generators. The intended value is persistent operation where servicing is difficult, dangerous or economically disproportionate.
-                        </p>
-                        <ul class="check-list">
-                            <li>Unattended sensing and telemetry</li>
-                            <li>Extreme-environment instrumentation</li>
-                            <li>High-value autonomous systems</li>
-                            <li>Long-duration monitoring infrastructure</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="stage">
-            <div class="container">
-                <span class="eyebrow">Current stage</span>
-                <h2>One physical risk, one controlled validation program</h2>
-
-                <div class="stage-panel">
-                    <p>
-                        TorrideX is an early-stage R&amp;D program progressing from concept definition and preliminary modeling toward laboratory proof of the common conversion core.
-                    </p>
-                    <p>
-                        <strong>Already established:</strong> system architecture, preliminary thermal and charged-particle models, an initial in-house simulation stack, patent filings and a staged validation plan.
-                    </p>
-                    <p>
-                        <strong>Not yet established:</strong> loaded electrical output, positive auxiliary-adjusted net power, validated efficiency, endurance or product qualification.
-                    </p>
-
-                    <div class="metric-row">
-                        <div class="metric">
-                            <small>Development level</small>
-                            <strong>Approx. TRL 2</strong>
-                        </div>
-                        <div class="metric">
-                            <small>Near-term objective</small>
-                            <strong>Progress toward TRL 3</strong>
-                        </div>
-                        <div class="metric">
-                            <small>First heat source</small>
-                            <strong>Controlled electrical heater</strong>
-                        </div>
-                        <div class="metric">
-                            <small>Regulated material</small>
-                            <strong>Not used in first validation stage</strong>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="validation">
-            <div class="container">
-                <span class="eyebrow">Validation program</span>
-                <h2>Evidence before performance claims</h2>
-                <p class="section-intro">
-                    The validation program separates modeling, hardware readiness and measured results. Status labels describe the current evidence level rather than a future product promise.
-                </p>
-
-                <div class="dashboard-wrap">
-                    <table class="dashboard">
-                        <thead>
-                            <tr>
-                                <th>Milestone</th>
-                                <th>Status</th>
-                                <th>Acceptance criterion</th>
-                                <th>Evidence path</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Conversion architecture</td>
-                                <td><span class="status complete">Established</span></td>
-                                <td>Physics assumptions and energy pathways documented</td>
-                                <td>Public technical overview</td>
-                            </tr>
-                            <tr>
-                                <td>1D thermal solver</td>
-                                <td><span class="status complete">Initial version complete</span></td>
-                                <td>Energy balance and analytical regression tests pass</td>
-                                <td>Model summary and version-controlled code</td>
-                            </tr>
-                            <tr>
-                                <td>Radiation-gap thermal model</td>
-                                <td><span class="status complete">Implemented</span></td>
-                                <td>Benchmark and regression cases remain reproducible</td>
-                                <td>Technical note</td>
-                            </tr>
-                            <tr>
-                                <td>Charged-particle benchmark</td>
-                                <td><span class="status progress">Preliminary</span></td>
-                                <td>Reference conditions can be reproduced and traced</td>
-                                <td>COMSOL / in-house benchmark report</td>
-                            </tr>
-                            <tr>
-                                <td>Self-consistent plasma model</td>
-                                <td><span class="status progress">In development</span></td>
-                                <td>Charge, field and particle coupling converge under documented assumptions</td>
-                                <td>Pending</td>
-                            </tr>
-                            <tr>
-                                <td>Test-stand requirements</td>
-                                <td><span class="status progress">In development</span></td>
-                                <td>Geometry, instrumentation and measurement protocol are frozen</td>
-                                <td>Bench specification</td>
-                            </tr>
-                            <tr>
-                                <td>Non-radioactive test stand</td>
-                                <td><span class="status planned">Planned build phase</span></td>
-                                <td>Vacuum, thermal and electrical subsystems operate together</td>
-                                <td>Laboratory records</td>
-                            </tr>
-                            <tr>
-                                <td>Loaded electrical output</td>
-                                <td><span class="status pending">Not measured</span></td>
-                                <td>Repeatable power into a defined resistive load</td>
-                                <td>Test report</td>
-                            </tr>
-                            <tr>
-                                <td>Auxiliary-adjusted result</td>
-                                <td><span class="status pending">Primary gate</span></td>
-                                <td>Complete input/output accounting with uncertainty</td>
-                                <td>Validation report</td>
-                            </tr>
-                            <tr>
-                                <td>Independent review</td>
-                                <td><span class="status planned">Planned</span></td>
-                                <td>Third-party review of protocol and results</td>
-                                <td>Partner report</td>
-                            </tr>
-                            <tr>
-                                <td>Persistent-source integration</td>
-                                <td><span class="status future">Future phase</span></td>
-                                <td>Only after conversion-core validation and regulatory planning</td>
-                                <td>Future program</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="success-criterion">
-                    <h3>Primary success criterion</h3>
-                    <p>
-                        Repeatable electrical output under a defined load, measured against complete system input power, with auxiliary-load subtraction, controlled baseline comparisons, artifact testing and documented uncertainty.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="platform">
-            <div class="container">
-                <span class="eyebrow">Engineering and simulation infrastructure</span>
-                <h2>Traceable engineering support for physical validation</h2>
-                <p class="section-intro">
-                    TorrideX is building a version-controlled engineering simulation stack to plan experiments, verify physical models, quantify uncertainty, and assimilate laboratory data. The platform connects analytical benchmarks, external multiphysics comparisons, internally developed solvers, and future experimental measurements.
-                </p>
-
-                <div class="success-criterion" style="margin-top:0;">
-                    <h3>Simulations support—but do not replace—experimental validation.</h3>
-                    <p>
-                        The infrastructure is not a validated digital twin, a replacement for COMSOL, a standalone SaaS product, or evidence of confirmed TorrideX power, efficiency, or full plasma behavior.
-                    </p>
-                </div>
-
-                <div class="engineering-flow" aria-label="TorrideX engineering workflow">
-                    <div class="engineering-node">
-                        <span>01</span>
-                        <strong>Analytical Physics</strong>
-                    </div>
-                    <div class="engineering-arrow">↓</div>
-                    <div class="engineering-node">
-                        <span>02</span>
-                        <strong>Verified Internal Solvers</strong>
-                    </div>
-                    <div class="engineering-arrow">↓</div>
-                    <div class="engineering-node">
-                        <span>03</span>
-                        <strong>COMSOL Regression Benchmarks</strong>
-                    </div>
-                    <div class="engineering-arrow">↓</div>
-                    <div class="engineering-node">
-                        <span>04</span>
-                        <strong>Laboratory Measurements</strong>
-                    </div>
-                    <div class="engineering-arrow">↓</div>
-                    <div class="engineering-node">
-                        <span>05</span>
-                        <strong>Model Calibration</strong>
-                    </div>
-                    <div class="engineering-arrow">↓</div>
-                    <div class="engineering-node">
-                        <span>06</span>
-                        <strong>Design Optimization</strong>
-                    </div>
-                </div>
-
-                <div class="grid-3 engineering-status-grid">
-                    <article class="card engineering-status-card">
-                        <span class="product-kicker">Verified foundations</span>
-                        <h3>Benchmarked and reproducible</h3>
-                        <ul class="check-list">
-                            <li>Thermal 1D analytical multilayer model with energy-balance checks</li>
-                            <li>Conservative finite-volume thermal solver with analytical-to-numerical verification</li>
-                            <li>Xe conduction and diffuse-gray radiative-gap model with nonlinear and limiting-case tests</li>
-                            <li>Unit-safe Richardson–Dushman thermionic-emission module</li>
-                            <li>Document-based COMSOL Legacy v03 thermal and thermionic regression</li>
-                            <li>Analytical and numerical 1D parallel-plate electrostatics</li>
-                            <li>Analytical particle trajectory</li>
-                            <li>CPU collisionless particle reference</li>
-                            <li>NVIDIA Warp GPU particle reference</li>
-                            <li>CPU/GPU trajectory cross-check</li>
-                            <li>Same-device GPU repeatability</li>
-                        </ul>
-                    </article>
-
-                    <article class="card engineering-status-card">
-                        <span class="product-kicker">In development</span>
-                        <h3>Collisional and coupled particle physics</h3>
-                        <ul class="check-list">
-                            <li>Xe elastic collisions</li>
-                            <li>CPU/GPU collision cross-check</li>
-                            <li>Energy-dependent Xe cross sections</li>
-                            <li>Ionization and excitation</li>
-                            <li>Space-charge coupling</li>
-                            <li>Experiment-data schema and provenance</li>
-                            <li>Three-dimensional thermal FEM</li>
-                        </ul>
-                    </article>
-
-                    <article class="card engineering-status-card">
-                        <span class="product-kicker">Future</span>
-                        <h3>Calibration and optimization</h3>
-                        <ul class="check-list">
-                            <li>Self-consistent charge, field, ionization, and plasma coupling</li>
-                            <li>Calibrated uncertainty models tied to laboratory measurements</li>
-                            <li>Surrogate models after a sufficient verified case library exists</li>
-                            <li>Product-specific design-space exploration</li>
-                            <li>Customer-specific engineering configurations</li>
-                        </ul>
-                    </article>
-                </div>
-
-                <div class="success-criterion particle-verification-note">
-                    <h3>Collisionless particle verification status</h3>
-                    <p>
-                        Collisionless electron trajectories have been independently implemented on CPU and NVIDIA Warp GPU and cross-verified against an analytical reference on the tested RTX 5090 platform.
-                    </p>
-                    <p>
-                        This result is limited to the tested collisionless trajectory regime. Xe collisions, collision cross-verification, energy-dependent cross sections, ionization, excitation, and space-charge coupling remain under development.
-                    </p>
-                </div>
-
-                <div class="metric-row engineering-metrics">
-                    <div class="metric">
-                        <small>COMSOL regression</small>
-                        <strong>≈0.306% reconstructed current difference</strong>
-                    </div>
-                    <div class="metric">
-                        <small>Diagnostic comparison</small>
-                        <strong>≈0.020% using COMSOL-reported average surface temperature</strong>
-                    </div>
-                    <div class="metric">
-                        <small>Electrostatics benchmark</small>
-                        <strong>≈45.45 kV/m across reconstructed 22 mm gap at 1,000 V</strong>
-                    </div>
-                    <div class="metric">
-                        <small>Verification basis</small>
-                        <strong>Analytical, numerical, limiting-case, and provenance checks</strong>
-                    </div>
-                </div>
-
-                <div class="grid-2" style="margin-top:22px;">
-                    <div class="card">
-                        <h3>What can be shown publicly</h3>
-                        <ul class="check-list">
-                            <li>Analytical versus numerical temperature profiles</li>
-                            <li>Convergence and energy-balance evidence</li>
-                            <li>Document-based COMSOL current comparison</li>
-                            <li>Electrostatic potential and electric-field profiles</li>
-                            <li>Collisionless analytical / CPU / GPU trajectory comparison</li>
-                            <li>Same-device GPU repeatability evidence</li>
-                            <li>Version provenance, source hashes, and result classification</li>
-                        </ul>
-                    </div>
-
-                    <div class="card emphasis">
-                        <h3>Why this reduces technical risk</h3>
-                        <p>
-                            TorrideX is not relying on isolated simulation screenshots. Physical assumptions, solver versions, external benchmarks, convergence checks, known limitations, uncertainty, and future laboratory measurements are recorded within one reproducible engineering workflow.
-                        </p>
-                        <p>
-                            <strong>The platform reduces technical risk by connecting model verification, experiment planning, laboratory calibration, and product-specific optimization.</strong>
-                        </p>
-                    </div>
-                </div>
-
-                <div class="warning-note">
-                    The COMSOL comparison is a document-based regression, not experimental validation. The verified CPU/GPU particle result covers collisionless trajectories on the tested RTX 5090 platform; it does not cover collisional transport, ionization, excitation, space-charge effects, or self-consistent plasma behavior.
-                </div>
-            </div>
-        </section>
-
-        <section id="evidence">
-            <div class="container">
-                <span class="eyebrow">Evidence</span>
-                <h2>What the current evidence does—and does not—show</h2>
-                <p class="section-intro">
-                    Every public figure, model and image should carry an explicit evidence label. Concept renderings and program memberships are context, not proof of device performance.
-                </p>
-
-                <div class="grid-4">
-                    <article class="card evidence-card">
-                        <div class="evidence-title">
-                            <h3>Thermal modeling</h3>
-                            <span class="status complete">Calculated / modeled</span>
-                        </div>
-                        <p>Initial multilayer thermal calculations, energy-balance tests and radiative-gap implementation.</p>
-                        <div class="evidence-caption">Not experimental validation</div>
-                    </article>
-
-                    <article class="card evidence-card">
-                        <div class="evidence-title">
-                            <h3>Particle transport</h3>
-                            <span class="status progress">Simulated</span>
-                        </div>
-                        <p>Preliminary charged-particle behavior under defined electrostatic and xenon-collision assumptions.</p>
-                        <div class="evidence-caption">Does not establish net power</div>
-                    </article>
-
-                    <article class="card evidence-card">
-                        <div class="evidence-title">
-                            <h3>Test-stand architecture</h3>
-                            <span class="status progress">Under development</span>
-                        </div>
-                        <p>Planar geometry, measurement controls, baselines and artifact-rejection logic are being defined.</p>
-                        <div class="evidence-caption">Current hardware design</div>
-                    </article>
-
-                    <article class="card evidence-card">
-                        <div class="evidence-title">
-                            <h3>Performance</h3>
-                            <span class="status pending">Not measured</span>
-                        </div>
-                        <p>No validated loaded output, net-positive operation, efficiency or endurance result is claimed.</p>
-                        <div class="evidence-caption">Primary laboratory objective</div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="technology">
-            <div class="container">
-                <span class="eyebrow">How the core works</span>
-                <h2>Persistent heat, direct electron collection and optional thermal recovery</h2>
-                <p class="section-intro">
-                    The radioisotope is not the mandatory operating mechanism of the first validation system. It is one possible future persistent heat source, physically separated from the conversion environment.
-                </p>
-
-                <div class="flow" aria-label="TorrideX energy flow">
-                    <div class="flow-step">Persistent heat source</div>
-                    <span class="flow-arrow">→</span>
-                    <div class="flow-step">Heated emitter</div>
-                    <span class="flow-arrow">→</span>
-                    <div class="flow-step">Thermionic emission</div>
-                    <span class="flow-arrow">→</span>
-                    <div class="flow-step">Plasma-assisted space-charge mitigation</div>
-                    <span class="flow-arrow">→</span>
-                    <div class="flow-step">Direct DC collection</div>
-                    <span class="flow-arrow">→</span>
-                    <div class="flow-step">Optional residual-heat recovery</div>
-                    <span class="flow-arrow">→</span>
-                    <div class="flow-step">Auxiliary-adjusted usable output</div>
-                </div>
-
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>1. Thermionic channel</h3>
-                        <p>
-                            A heated emitter releases electrons toward a cooler collector. This is the primary direct conversion path under investigation.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <h3>2. Plasma assistance</h3>
-                        <p>
-                            A controlled weakly ionized environment is intended to mitigate electron space-charge limitations. The plasma is not treated as a source of free energy.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <h3>3. Thermal recovery</h3>
-                        <p>
-                            A secondary thermoelectric stage may recover part of the remaining heat and support full-system energy accounting.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="warning-note">
-                    Modeled power and efficiency values are design targets only. They have not been experimentally validated and are intentionally excluded from headline specifications.
-                </div>
-            </div>
-        </section>
-
-        <section id="pathways">
-            <div class="container">
-                <span class="eyebrow">Product architecture</span>
-                <h2>One conversion core, staged market pathways</h2>
-                <p class="section-intro">
-                    TorrideX Core is the common technology under validation. Customer-facing pathways are sequenced behind the same physical gate rather than presented as three finished products.
-                </p>
-
-                <div class="grid-3">
-                    <article class="card product-card">
-                        <div class="product-image">
-                            <img src="assets/T_Small.png" alt="Concept rendering of the TorrideX Sentinel pathway">
-                        </div>
-                        <div class="product-body">
-                            <span class="product-kicker">Initial pathway</span>
-                            <h3>TorrideX Sentinel</h3>
-                            <p>
-                                A persistent-power development pathway for unattended sensors, telemetry nodes and monitoring systems where battery replacement is expensive or hazardous.
-                            </p>
-                            <p><strong>Status:</strong> Product-development pathway following Core validation.</p>
-                            <p class="evidence-caption">Concept rendering — not experimentally validated</p>
-                        </div>
-                    </article>
-
-                    <article class="card product-card">
-                        <div class="product-image">
-                            <img src="assets/T_Power.png" alt="Concept rendering of the TorrideX Mission pathway">
-                        </div>
-                        <div class="product-body">
-                            <span class="product-kicker">Future qualified pathway</span>
-                            <h3>TorrideX Mission</h3>
-                            <p>
-                                A future extreme-environment pathway for aerospace, lunar, planetary, deep-ocean and fixed defense instrumentation.
-                            </p>
-                            <p><strong>Status:</strong> Future development requiring source, environmental and safety qualification.</p>
-                            <p class="evidence-caption">Concept rendering — future architecture</p>
-                        </div>
-                    </article>
-
-                    <article class="card product-card">
-                        <div class="product-image">
-                            <img src="assets/T_Waste.png" alt="Concept rendering of the TorrideX Recovery pathway">
-                        </div>
-                        <div class="product-body">
-                            <span class="product-kicker">Long-term site-integrated pathway</span>
-                            <h3>TorrideX Recovery</h3>
-                            <p>
-                                A long-term architecture intended to evaluate conversion of a portion of the heat already emitted by stored radioactive materials into useful electricity at licensed nuclear facilities.
-                            </p>
-                            <p><strong>Status:</strong> Long-term research and site-specific development.</p>
-                            <p class="evidence-caption">Concept rendering — not a waste-disposal system</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="applications">
-            <div class="container">
-                <span class="eyebrow">Initial applications</span>
-                <h2>Jobs that justify persistent power</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>Remote infrastructure</h3>
-                        <ul class="check-list">
-                            <li>Pipeline corrosion monitoring</li>
-                            <li>Bridge, dam and levee sensing</li>
-                            <li>Remote weather and wildfire detection</li>
-                            <li>Arctic or offshore telemetry</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Scientific and government systems</h3>
-                        <ul class="check-list">
-                            <li>Seismic and under-ice instruments</li>
-                            <li>Deep-ocean research nodes</li>
-                            <li>Unattended perimeter sensing</li>
-                            <li>Emergency radio repeaters</li>
-                        </ul>
-                    </div>
-                    <div class="card">
-                        <h3>Long-term qualified pathways</h3>
-                        <ul class="check-list">
-                            <li>Lunar surface instruments</li>
-                            <li>Planetary weather stations</li>
-                            <li>Dry-cask monitoring and telemetry</li>
-                            <li>Robotic inspection support</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="economics">
-            <div class="container">
-                <div class="economics">
-                    <div class="economics-grid">
-                        <div>
-                            <span class="eyebrow" style="color:#74c0f0;">Customer economics</span>
-                            <h2>Avoided service cost, not commodity electricity</h2>
-                            <p>
-                                The first commercial case should be evaluated against total lifecycle cost: replacement visits, access logistics, downtime, lost data, fuel handling and maintenance—not only the price per kilowatt-hour.
-                            </p>
-                        </div>
-                        <div class="formula">
-                            Customer value ≈<br>
-                            avoided service visits<br>
-                            + avoided downtime<br>
-                            + preserved data / mission continuity<br>
-                            − system acquisition and qualification cost
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="team">
-            <div class="container">
-                <span class="eyebrow">Team and capability build</span>
-                <h2>Founder-led engineering with defined specialist needs</h2>
-                <div class="grid-2">
-                    <div class="card">
-                        <h3>Nikolai Kulikov — Founder &amp; CTO</h3>
-                        <p>
-                            Mechanical engineer and deep-tech inventor leading system architecture, mechanical design, prototype planning, simulation integration and technical documentation.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <h3>Current capability priorities</h3>
-                        <p>
-                            The next stage benefits from specialist support in plasma and thermionic physics, vacuum engineering, high-temperature materials, low-current measurement, power electronics and future nuclear regulatory planning.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="corporate">
-            <div class="container">
-                <span class="eyebrow">Corporate, IP and regulatory context</span>
-                <h2>Clear separation between current R&amp;D and future regulated systems</h2>
-                <div class="grid-3">
-                    <div class="card">
-                        <h3>Corporate identity</h3>
-                        <p>
-                            TorrideX is a project and technology brand being developed by Kulicage Dynamics LLC, a North Carolina limited liability company.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <h3>Intellectual property</h3>
-                        <p>
-                            Selected platform elements are the subject of pending U.S. patent applications. Public materials intentionally omit sensitive implementation detail.
-                        </p>
-                    </div>
-                    <div class="card">
-                        <h3>Regulatory sequence</h3>
-                        <p>
-                            The first validation program does not use radioactive material. Any future persistent-source configuration would require qualified partners, source engineering, safety analysis and applicable licensing.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact">
-            <div class="container">
-                <div class="contact-grid">
-                    <div>
-                        <span class="eyebrow">Contact</span>
-                        <h2>Discuss validation, technical review or partnership</h2>
-                        <p class="section-intro">
-                            Public technical materials can be shared without disclosing implementation details. Confidential materials are available selectively under an appropriate agreement.
-                        </p>
-                        <p><strong>Email:</strong> nikolai@kdyn.tech</p>
-                        <p><strong>Location:</strong> Charlotte, North Carolina, USA</p>
-                    </div>
-
-                    <form id="contactForm" class="contact-form" action="https://formspree.io/f/xldknzbj" method="POST">
-                        <label for="name">Name / organization</label>
-                        <input id="name" type="text" name="name" autocomplete="name" required>
-
-                        <label for="email">Email</label>
-                        <input id="email" type="email" name="email" autocomplete="email" required>
-
-                        <label for="type">Inquiry type</label>
-                        <select id="type" name="partner_type" required>
-                            <option value="" selected disabled>Select one</option>
-                            <option value="Technical validation / laboratory">Technical validation / laboratory</option>
-                            <option value="Industrial or strategic partner">Industrial or strategic partner</option>
-                            <option value="Investor or accelerator">Investor or accelerator</option>
-                            <option value="Government or non-dilutive program">Government or non-dilutive program</option>
-                            <option value="Advisor or specialist">Advisor or specialist</option>
-                            <option value="Other">Other</option>
-                        </select>
-
-                        <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-
-                        <button id="sendBtn" class="button primary" style="width:100%;" type="submit">Send inquiry</button>
-                        <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <a class="logo" href="#top">TORRIDE<span>X</span></a>
-            <p style="margin-top:12px;">A technology project of Kulicage Dynamics LLC · Charlotte, North Carolina</p>
-
-            <div class="footer-links">
-                <a href="privacy.html">Privacy</a>
-                <a href="terms.html">Terms</a>
-                <a href="risks.html">R&amp;D Disclosures</a>
-                <a href="legal.html">Legal</a>
-            </div>
-
-            <p class="legal-copy">
-                TorrideX is an early-stage research and development program. Performance values, product configurations and future applications described on this site are targets or concepts unless expressly identified as measured. No loaded output, net-positive operation, efficiency or endurance result is currently claimed.
-            </p>
-            <p class="legal-copy">
-                References to NVIDIA Inception identify program membership only and do not imply endorsement, funding, technical validation or partnership by NVIDIA.
-            </p>
-            <p class="legal-copy">&copy; 2026 Kulicage Dynamics LLC. All rights reserved.</p>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap lead">
+        <div class="hero-copy">
+          <p class="kicker">Plasma-assisted thermionic conversion</p>
+          <h1 id="headline">Persistent power<br>for systems that<br>are <em>hard to service</em></h1>
+          <p class="summary">TorrideX is developing a converter to turn heat directly into DC power. We’re starting with industrial monitoring at sites where high-temperature heat is available and service visits are costly.</p>
+          <div class="actions">
+            <a class="button blue" href="#validation">View validation plan</a>
+            <a class="button outline" href="#contact" data-inquiry="brief">
+              <svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></svg>Request technical brief
+            </a>
+          </div>
         </div>
-    </footer>
-
-    <script>
-        const form = document.getElementById("contactForm");
-        const status = document.getElementById("formStatus");
-        const sendBtn = document.getElementById("sendBtn");
-
-        if (form) {
-            form.addEventListener("submit", async (event) => {
-                event.preventDefault();
-
-                const originalText = sendBtn.textContent;
-                sendBtn.textContent = "Sending…";
-                sendBtn.disabled = true;
-                status.textContent = "";
-
-                try {
-                    const response = await fetch(form.action, {
-                        method: form.method,
-                        body: new FormData(form),
-                        headers: { "Accept": "application/json" }
-                    });
-
-                    if (!response.ok) {
-                        throw new Error("Form submission failed");
-                    }
-
-                    status.textContent = "Thank you. Your inquiry has been sent.";
-                    form.reset();
-                } catch (error) {
-                    status.textContent = "The form could not be sent. Please email nikolai@kdyn.tech.";
-                } finally {
-                    sendBtn.textContent = originalText;
-                    sendBtn.disabled = false;
-                }
-            });
-        }
-    </script>
+        <figure class="art" aria-label="TorrideX concept illustration">
+          <div class="art-window">
+            <canvas id="torus" aria-describedby="ring-caption" role="img" aria-label="An abstract ring of orange and blue strands. Decorative artwork independent of the device geometry."></canvas>
+            <noscript><img src="assets/T_Power.png" alt="TorrideX Mission concept render"></noscript>
+          </div>
+          <figcaption class="motion-row" id="ring-caption">
+            <span class="drag-hint"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M12 2v5m0 10v5"/></svg>Drag to rotate</span>
+            <span class="rotors">
+              <button type="button" data-turn="-1" aria-label="Turn ring left"><svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.5 7.3"/></svg></button>
+              <button type="button" data-turn="1" aria-label="Turn ring right"><svg viewBox="0 0 24 24" class="glyph" aria-hidden="true"><path d="M20 4v6h-6M20 10a8.3 8.3 0 1 0-1.5 7.3"/></svg></button>
+              <button type="button" class="play icon-only" id="ring-play" aria-label="Play ring animation"><span class="sr">Play</span></button>
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+      <div id="stage" class="wrap stage">
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+          <div><p>Current stage</p><strong>Modeling and numerical verification</strong></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="M11 3h10m-8 0v10L4.8 25A2.4 2.4 0 0 0 7 29h18a2.4 2.4 0 0 0 2.2-4L19 13V3M9 19h14"/><circle cx="16" cy="23" r="1"/><path d="M17 8h2"/></svg>
+          <div><p>Next milestone</p><strong>Non-radioactive bench test</strong></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="M2 17h7l4-12 6 22 4-10h7"/></svg>
+          <div><p>Power under load</p><strong>Not yet measured</strong></div>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="technology">
+      <div class="wrap split tech">
+        <div>
+          <p class="kicker">Technology</p>
+          <h2>From heat to electricity</h2>
+          <p class="intro">A hot surface releases electrons. Can a small amount of plasma help more of them reach a cooler collector?</p>
+          <dl class="explain">
+            <div><dt>Thermionic emission</dt><dd>Heat gives electrons enough energy to leave the emitter. As negative charge builds up in the gap, it can push other electrons back.</dd></div>
+            <div><dt>Plasma assistance</dt><dd>Positive ions may partly offset this charge. The first experiment will test whether the electrical gain covers the power needed to sustain the plasma.</dd></div>
+            <div><dt>Direct current</dt><dd>Collected electrons can flow through an external load. We will measure this output separately from any future recovery of residual heat.</dd></div>
+          </dl>
+        </div>
+        <figure class="device reveal">
+          <div class="device-bar">
+            <span class="tiny">Concept diagram</span>
+            <div role="group" aria-label="Plasma in the illustrated gap" class="switcher">
+              <button type="button" data-ions="0" aria-pressed="false">Plasma off</button>
+              <button type="button" data-ions="1" aria-pressed="true">Plasma on</button>
+            </div>
+          </div>
+          <canvas id="plates" role="img" aria-label="Illustration of electrons between a heated emitter and a cooler collector. Positive ions can partially offset negative space charge."></canvas>
+          <div class="particle-key"><span>Electrons</span><span id="ions">Positive ions</span></div>
+          <figcaption>
+            <div><p id="effect" aria-live="polite">Positive ions can reduce the barrier to collection.</p><small>Illustration only. Particle counts and speeds are schematic.</small></div>
+            <button id="plate-play" type="button" class="play"><span>Play</span></button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="block pale" id="validation">
+      <div class="wrap">
+        <p class="kicker">Validation program</p>
+        <h2>What the first bench test must show</h2>
+        <div class="intro-grid">
+          <p class="intro">We are planning an electrically heated, non-radioactive planar test stand. We will compare power delivered to the same load with the plasma on and off at matched electrode temperatures.</p>
+          <div class="level"><div><small>Self-assessed stage</small><strong>Approx. TRL 2</strong></div><div><small>Next objective</small><strong>TRL 3</strong></div></div>
+        </div>
+        <div class="matrix reveal">
+          <table>
+            <caption class="sr">TorrideX development and hardware status by workstream</caption>
+            <thead><tr><th scope="col">Workstream</th><th scope="col">Status</th><th scope="col">Evidence or next step</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Thermal and electrostatic models</th><td><span class="status pass">Selected cases verified</span></td><td>Compared with analytical solutions and checked energy balance and numerical convergence in the thermal cases.</td></tr>
+              <tr><th scope="row">Collisionless electron motion</th><td><span class="status pass">Numerically verified</span></td><td>Independent CPU and GPU calculations reproduced the analytical trajectory in a uniform field. <a href="#evidence">Explore the comparison</a></td></tr>
+              <tr><th scope="row">Electron collisions in xenon</th><td><span class="status part">Isolated CPU test complete</span></td><td>Checked energy conservation in one test. Cross-section accuracy and gas mixture behavior remain open questions.</td></tr>
+              <tr><th scope="row">Coupled plasma model</th><td><span class="status part">Under evaluation</span></td><td>Compare voltage predictions with independent data and check charge and energy balances.</td></tr>
+              <tr><th scope="row">Electrically heated test stand</th><td><span class="status planned">Build planned</span></td><td>Finalize the fixture, instrumentation, load protocol, control measurements and uncertainty budget.</td></tr>
+              <tr><th scope="row">Loaded DC output and efficiency</th><td><span class="status pending">Not yet measured</span></td><td>Measure output, heat input and auxiliary power separately. Repeat runs and check for spurious signals.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="criteria">
+          <h3>How we will judge the result</h3>
+          <p>For each run, we will subtract auxiliary demand from the power delivered to the load. A benefit from plasma assistance must repeat and exceed the uncertainty of the difference. We will track heat input separately to assess efficiency.</p>
+        </div>
+        <details class="fold"><summary>Measurement controls and independent review</summary>
+          <p>We will check leakage, background current, wiring and instrument offsets before interpreting a signal. If a secondary heat recovery stage is used, we will test it separately. We plan to invite independent review of the protocol and results before considering integration with a persistent heat source.</p>
+        </details>
+      </div>
+    </section>
+    <section class="block" id="platform">
+      <div class="wrap">
+        <p class="kicker">Engineering and simulation infrastructure</p>
+        <h2>How we check the calculations</h2>
+        <p class="intro">Our internal, version-controlled platform connects physical assumptions, solver versions, benchmarks and uncertainty estimates. We use it to plan experiments and will calibrate the models against future laboratory measurements.</p>
+        <div id="evidence" class="evidence reveal">
+          <div class="evidence-copy">
+            <p class="category">Numerical verification</p>
+            <h3>One electron, three solutions</h3>
+            <p>We calculated the path of one electron in a prescribed uniform field without collisions. The CPU and NVIDIA Warp GPU results overlap the analytical trajectory at this scale.</p>
+            <dl class="stats">
+              <div><dt>5.38 × 10<sup>−15</sup></dt><dd>Maximum difference between CPU and GPU positions, normalized by the reference length.</dd></div>
+              <div><dt>3 / 3</dt><dd>Runs on the same RTX 5090 Laptop GPU produced bit-identical results for every array checked.</dd></div>
+            </dl>
+          </div>
+          <figure class="graph">
+            <div class="graph-head">
+              <span>Collisionless trajectory</span>
+              <button id="scan" type="button" class="play"><span>Scan</span></button>
+            </div>
+            <div class="chart-key"><span>Position z/L</span><span><i></i>Analytical</span><span><b>○</b> CPU</span><span><b>×</b> GPU</span></div>
+            <div class="plot" id="plot">
+              <div class="plane position">
+                <div class="viewport"><img src="assets/trajectory.png" alt="CPU and GPU positions follow the same analytical trajectory. The electron reaches the boundary at normalized time 1." width="1720" height="1320" decoding="async" loading="lazy"></div>
+                <span style="top:4.63%">1.0</span><span style="top:41.85%">0.6</span><span style="top:79.26%">0.2</span><span style="top:97.96%">0</span>
+              </div>
+              <div class="chart-key delta"><span>Error ×10⁻¹⁵</span><span><i></i>CPU − ref</span><span><i></i>GPU − ref</span></div>
+              <div class="plane error">
+                <div class="viewport"><img src="assets/trajectory.png" alt="Each implementation's normalized position error relative to the analytical solution is on the order of ten to the negative fifteenth." width="1720" height="1320" decoding="async" loading="lazy"></div>
+                <span style="top:15.33%">0</span><span style="top:67.88%">−5</span>
+              </div>
+              <div class="rule" aria-hidden="true"></div>
+              <div class="ticks" aria-hidden="true"><span style="left:1.26%">0</span><span style="left:18.91%">0.2</span><span style="left:36.55%">0.4</span><span style="left:54.13%">0.6</span><span style="left:71.78%">0.8</span><span style="left:89.36%">1.0</span></div>
+            </div>
+            <div class="axis">Normalized time · t / t<sub>arrival, ref</sub></div>
+            <div class="timeline"><input aria-label="Scan the comparison by normalized time" type="range" min="0" max="1100" step="1" value="1100" id="scrub"><output for="scrub" id="clock" aria-live="off">1.100</output></div>
+            <figcaption>The lower plot compares each calculation with the analytical solution. The CPU–GPU difference is a separate comparison. <a href="assets/trajectory.png" class="view-original" target="_blank" rel="noopener">View original figure</a></figcaption>
+          </figure>
+        </div>
+        <p class="scope"><strong>Simulations support—but do not replace—experimental validation.</strong> This benchmark excludes collisions, space charge and coupled plasma behavior. It cannot establish converter power or efficiency.</p>
+        <details class="fold methods" id="methods">
+          <summary>Verified models, ongoing work and future calibration</summary>
+          <div class="workflow">
+            <div><h3>Verified foundations</h3>
+              <ul>
+                <li>Analytical multilayer heat conduction and a conservative finite-volume solver in 1D</li>
+                <li>Xenon conduction and diffuse-gray radiation across a gap</li>
+                <li>Richardson–Dushman emission with unit checks</li>
+                <li>Document-based COMSOL regression</li>
+                <li>Analytical and numerical parallel-plate electrostatics in 1D</li>
+                <li>Analytical, CPU and NVIDIA Warp GPU collisionless trajectories, cross-checks and same-device repeats</li>
+              </ul>
+            </div>
+            <div><h3>In development</h3>
+              <ul>
+                <li>Further xenon collision tests on CPU and GPU</li>
+                <li>Energy-dependent cross sections, ionization and excitation</li>
+                <li>Space-charge coupling and comparison with published measurements</li>
+                <li>Three-dimensional thermal finite elements</li>
+                <li>Experimental data formats and traceable records</li>
+              </ul>
+            </div>
+            <div><h3>Future work</h3>
+              <ul>
+                <li>Demonstrate self-consistent plasma coupling in the relevant regimes</li>
+                <li>Collect laboratory measurements and calibrate uncertainty models</li>
+                <li>Train surrogate models on verified calculations</li>
+                <li>Optimize designs for specific operating environments</li>
+              </ul>
+            </div>
+          </div>
+          <h3>From calculations to experiment</h3>
+          <ol class="sequence" aria-label="Engineering workflow">
+            <li>Analytical solutions</li><li>Internal solver checks</li><li>COMSOL benchmarks</li>
+            <li>Laboratory measurements<small>Planned</small></li><li>Model calibration<small>Future</small></li><li>Design optimization<small>Future</small></li>
+          </ol>
+          <h3>Reference cases</h3>
+          <p>The reconstructed current differed by approximately <strong>0.306%</strong> from the documented COMSOL 6.4 Legacy v03 result, without parameter fitting. A separate diagnostic using the reported mean surface temperature gave approximately 0.020%. Both comparisons use the same report.</p>
+          <p>In a separate parallel-plate reference case, 1,000 V across a reconstructed 22 mm gap gave an electric field of approximately 45.45 kV/m. These are benchmark conditions only.</p>
+          <p>We keep model assumptions, limiting cases, numerical refinement, source versions and known limitations together. A detailed benchmark package is available for <a href="#contact" data-inquiry="lab">technical due diligence</a>.</p>
+        </details>
+      </div>
+    </section>
+    <section class="block pale" id="pathways">
+      <div class="wrap">
+        <p class="kicker">Product pathways</p>
+        <h2>One conversion core, three applications</h2>
+        <p class="intro">These concept renders explore where the same core might work after laboratory testing. Each application needs its own heat source, integration plan and qualification program.</p>
+        <div class="products">
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge TorrideX Sentinel concept render" data-title="TorrideX Sentinel">
+              <picture><source srcset="assets/T_Small.webp" type="image/webp"><img src="assets/T_Small.png" width="1608" height="978" alt="Compact cylindrical Sentinel concept with longitudinal cooling fins" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <p class="category">Initial application</p>
+              <h3>TorrideX Sentinel</h3>
+              <p>Unattended sensors and telemetry where high-temperature heat is available and battery replacement requires a costly visit.</p>
+              <details><summary>What needs testing</summary><p>Match the available heat and cooling conditions to the sensor’s power demand. Compare expected service intervals with a battery-powered installation.</p></details>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge TorrideX Mission concept render" data-title="TorrideX Mission">
+              <picture><source srcset="assets/T_Power.webp" type="image/webp"><img src="assets/T_Power.png" width="1516" height="1038" alt="Ring-shaped Mission concept with an open segment exposing the inner structure" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <p class="category">Future application</p>
+              <h3>TorrideX Mission</h3>
+              <p>Instruments for extreme environments, including aerospace, lunar and planetary missions, deep-ocean research and remote defense monitoring.</p>
+              <details><summary>What needs testing</summary><p>Qualify the source, enclosure, heat rejection and electronics for the specific mission, including environmental exposure and endurance.</p></details>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge TorrideX Recovery concept render" data-title="TorrideX Recovery">
+              <picture><source srcset="assets/T_Waste.webp" type="image/webp"><img src="assets/T_Waste.png" width="1038" height="1515" alt="Tall Recovery concept with a central drum and vertically arranged modules" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <p class="category">Long-term research</p>
+              <h3>TorrideX Recovery</h3>
+              <p>A study of whether heat from stored radioactive material at licensed facilities could support local monitoring. Feasibility depends on the available temperature.</p>
+              <details><summary>What needs testing</summary><p>Confirm that site temperatures and heat flow are sufficient, then assess safety, licensing and integration with qualified partners. Waste disposal falls outside this concept.</p></details>
+            </div>
+          </article>
+        </div>
+        <dialog id="viewer" aria-labelledby="viewer-name">
+          <div class="viewer-head"><strong id="viewer-name">TorrideX</strong><button type="button" aria-label="Close image" id="close-viewer">Close</button></div>
+          <img id="viewer-image" alt="">
+          <p>Concept rendering</p>
+        </dialog>
+      </div>
+    </section>
+    <section id="problem" class="block service">
+      <div class="wrap split">
+        <div id="economics">
+          <p class="kicker">Customer economics</p>
+          <h2>What does one service visit cost?</h2>
+          <p class="intro">A small battery can require a vessel, a crew or a shutdown to replace it. The value of longer operation depends on the visits avoided, downtime prevented and data preserved over the system’s life.</p>
+          <a class="textlink" href="#contact" data-inquiry="partner">Discuss a monitoring site</a>
+        </div>
+        <div id="applications">
+          <h3>Where we would start</h3>
+          <p>At a hard-to-reach industrial site, first establish the heat source, cooling conditions, power demand and current cost of keeping a monitoring node online. Compare those costs with installation, qualification and maintenance of a converter.</p>
+          <details class="fold"><summary>Other uses under consideration</summary>
+            <p>Potential uses include offshore and pipeline telemetry, bridge and dam sensors, remote weather and wildfire stations, seismic and under-ice instruments, emergency radio repeaters, dry-cask monitors and robotic inspection equipment. Each depends on a compatible heat source.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="block" id="team">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">About TorrideX</p>
+          <h2>Engineering in Charlotte, North Carolina</h2>
+          <p class="intro">Nikolai Kulikov, Founder &amp; CTO of Kulicage Dynamics LLC, leads mechanical design, simulation integration and planning for the first prototype.</p>
+          <p>We welcome collaboration in thermionic and plasma physics, vacuum engineering, high-temperature materials, low-current measurement and power electronics.</p>
+          <a class="textlink" href="#contact" data-inquiry="partner">Discuss partnership</a>
+        </div>
+        <div id="corporate">
+          <h3>Company and intellectual property</h3>
+          <p>TorrideX is a project of Kulicage Dynamics LLC, a North Carolina limited liability company. U.S. patent applications have been filed for selected aspects of the technology.</p>
+          <p>The first stand will use an electric heater. Any future work with regulated materials would require qualified partners, appropriate safety reviews and licensing.</p>
+          <div class="inception"><img src="assets/nvidia-inception-badge.png" width="501" height="217" loading="lazy" alt="NVIDIA Inception program member"><p>Membership in NVIDIA Inception implies no endorsement, investment or technical validation by NVIDIA.</p></div>
+        </div>
+      </div>
+    </section>
+    <section class="block pale" id="contact">
+      <div class="wrap split">
+        <div>
+          <p class="kicker">Contact</p>
+          <h2>Work with TorrideX</h2>
+          <p class="intro">Request the public technical brief, discuss a potential application or help us design and review the first bench test.</p>
+          <p>We share confidential material only after review and, where appropriate, a confidentiality agreement.</p>
+          <a class="textlink" href="mailto:nikolai@kdyn.tech">nikolai@kdyn.tech</a>
+          <p class="location">Charlotte, North Carolina, USA</p>
+        </div>
+        <form id="contactForm" class="form" method="post" action="https://formspree.io/f/xldknzbj">
+          <div class="pair">
+            <label>Name or organization<input id="name" name="name" autocomplete="name" type="text" maxlength="150" required></label>
+            <label>Email<input name="email" id="email" type="email" autocomplete="email" maxlength="254" required></label>
+          </div>
+          <label>Inquiry type
+            <select id="type" name="partner_type" required>
+              <option value="" selected disabled>Select one</option>
+              <option data-id="brief">Public technical brief</option>
+              <option data-id="lab">Technical validation / laboratory</option>
+              <option data-id="partner">Industrial or strategic partner</option>
+              <option>Investor or accelerator</option>
+              <option>Letter of intent (LOI)</option>
+              <option>Government or non-dilutive program</option>
+              <option>Advisor or specialist</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Message<textarea id="message" name="message" rows="4" maxlength="5000" required></textarea></label>
+          <p class="privacy">Please leave out confidential details. Read our <a href="privacy.html">privacy notice</a>.</p>
+          <button class="button blue" id="sendBtn" type="submit" disabled>Send inquiry</button>
+          <noscript>Email us directly at nikolai@kdyn.tech when JavaScript is disabled.</noscript>
+          <p id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="bottom-nav">
+        <a class="brand" href="#top" aria-label="TorrideX home">TORRIDE<span>X</span></a>
+        <nav aria-label="Company policies"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="risks.html">R&amp;D Disclosures</a><a href="legal.html">Legal</a></nav>
+      </div>
+      <p>TorrideX is an early-stage research and development program. We have yet to measure loaded output, net power, efficiency or endurance on our own hardware. Illustrations and product renders show concepts.</p>
+      <small>© 2026 Kulicage Dynamics LLC. All rights reserved.</small>
+    </div>
+  </footer>
 </body>
 </html>
