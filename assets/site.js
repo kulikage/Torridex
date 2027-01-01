@@ -103,6 +103,7 @@
   });
 
   const form=find('#contactForm'), topic=find('#type'), send=find('#sendBtn'), status=find('#formStatus');
+  if(!form)return; // Secondary pages link to the main contact form.
   // Offline copies and test hosts always perform client-side checks only.
   const live=['torridex.com','www.torridex.com'].includes(location.hostname) &&
     location.protocol==='https:' && !document.documentElement.hasAttribute('data-preview');

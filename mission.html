@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TorrideX Mission | Spacecraft Power for Electric Propulsion</title>
+  <meta name="description" content="Explore the TorrideX Mission concept for spacecraft power, electric propulsion and remote instruments. Compare solar intensity and two possible heat sources.">
+  <meta name="theme-color" content="#08121e">
+  <link rel="canonical" href="https://torridex.com/mission.html">
+  <meta property="og:title" content="TorrideX Mission | Spacecraft Power for Electric Propulsion">
+  <meta property="og:description" content="How could a thermionic converter power a spacecraft far from the Sun? Explore the power path, mission concepts and engineering questions.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://torridex.com/mission.html">
+  <meta property="og:image" content="https://torridex.com/assets/mission/orbiter.webp">
+  <meta property="og:image:alt" content="Concept spacecraft with a finned converter and twin electric thrusters">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mission.css">
+  <script src="assets/site.js?v=mission1" defer></script>
+  <script src="assets/mission.js" defer></script>
+  <noscript><style>.menutoggle,.interactive,.flight{display:none!important}.render,.planets button{cursor:default}.enlarge{display:none}.links:target{display:grid}</style></noscript>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav class="wrap bar" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="TorrideX home">TORRIDE<span>X</span></a>
+      <button id="menu" class="menutoggle" type="button" aria-expanded="false" aria-controls="primary"><span class="hamburger" aria-hidden="true"></span><span class="sr">Menu</span></button>
+      <div class="links" id="primary">
+        <a href="#system">Power system</a>
+        <a href="#distance">Deep space</a>
+        <a href="#uses">Applications</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#precedents">Precedents</a>
+      </div>
+      <a class="contact-link" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap lead">
+        <div class="hero-copy">
+          <p class="kicker">TorrideX Mission</p>
+          <h1 id="headline">Spacecraft power<br>for <em>electric<br>propulsion</em></h1>
+          <p class="summary">Far from the Sun, could a spacecraft power its instruments and fire an ion thruster at the same time? We’re exploring whether a thermionic converter could supply both from a steady source of heat.</p>
+          <div class="actions">
+            <a class="button blue" href="#system">Explore the power system</a>
+            <a class="button outline" href="#uses">View applications</a>
+          </div>
+        </div>
+        <figure class="art">
+          <div class="orbit-window">
+            <video id="orbiter" width="792" height="602" poster="assets/mission/orbiter.webp" muted loop playsinline preload="none" aria-label="A concept spacecraft turns slowly, showing the finned converter, radiator panels and twin electric thrusters." aria-describedby="rotation-caption">
+              <source src="assets/mission/orbiter.mp4" type="video/mp4">
+              <img src="assets/mission/orbiter.webp" alt="Spacecraft concept with two glowing blue thrusters">
+            </video>
+          </div>
+          <figcaption class="motion-row" id="rotation-caption">
+            <span>Concept visualization</span>
+            <button class="play interactive" id="rotate" type="button" aria-label="Play spacecraft rotation">Play</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="wrap stage">
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+          <div><p>Mission status</p><strong>Future application</strong></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="M11 3h10m-8 0v10L4.8 25A2.4 2.4 0 0 0 7 29h18a2.4 2.4 0 0 0 2.2-4L19 13V3M9 19h14"/><circle cx="16" cy="23" r="1"/><path d="M17 8h2"/></svg>
+          <div><p>First planned test</p><strong>Non-radioactive bench test</strong></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="M2 17h7l4-12 6 22 4-10h7"/></svg>
+          <div><p>Power under load</p><strong>Not yet measured</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="system" aria-labelledby="system-title">
+      <div class="wrap">
+        <p class="kicker">Power system</p>
+        <h2 id="system-title">From heat to electric thrust</h2>
+        <p class="intro">TorrideX would convert heat into direct current. Power electronics would distribute it between instruments, communications and the propulsion system. The thruster would still need propellant to produce thrust.</p>
+        <figure class="device architecture reveal" id="architecture">
+          <div class="device-bar">
+            <span class="tiny">Heat source</span>
+            <div class="switcher interactive" role="group" aria-label="Select a potential heat source">
+              <button type="button" data-source="rep" aria-pressed="true">Radioisotope</button>
+              <button type="button" data-source="nep" aria-pressed="false">Fission reactor</button>
+            </div>
+          </div>
+          <div class="chain">
+            <div class="component source">
+              <svg class="symbol" viewBox="0 0 48 48" aria-hidden="true">
+                <g id="decay-symbol"><path d="M9 34c-9-10 12-14 2-25m12 25c-10-11 11-14 1-25m12 25c-10-11 11-14 1-25M5 41h38"/></g>
+                <g id="reactor-symbol" style="display:none"><ellipse cx="24" cy="24" rx="22" ry="9"/><ellipse cx="24" cy="24" rx="22" ry="9" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="22" ry="9" transform="rotate(120 24 24)"/><circle cx="24" cy="24" r="2" fill="currentColor"/></g>
+              </svg>
+              <b id="source-name">Radioisotope</b><span id="heat-kind">Decay heat</span>
+            </div>
+            <div class="path heat" aria-hidden="true"><i></i></div>
+            <div class="component core">
+              <button class="render" type="button" aria-label="Enlarge the Sentinel converter concept" data-title="TorrideX Sentinel · Converter concept">
+                <picture><source srcset="assets/T_Small.webp" type="image/webp"><img src="assets/T_Small.png" width="1608" height="978" alt="The compact Sentinel concept with longitudinal metal fins and dark end caps" loading="lazy" decoding="async"></picture>
+                <span class="enlarge" aria-hidden="true"></span>
+              </button>
+              <b>TorrideX</b><span>Thermionic converter</span>
+              <div class="rejected"><i aria-hidden="true"></i>Heat to radiators</div>
+            </div>
+            <div class="path" aria-hidden="true"><i></i></div>
+            <div class="component power">
+              <svg class="symbol" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="9" width="30" height="30" rx="4"/><path d="M16 4v5m8-5v5m8-5v5M16 39v5m8-5v5m8-5v5M4 16h5m-5 8h5m-5 8h5m30-16h5m-5 8h5m-5 8h5M26 15l-8 10h11l-8 9"/></svg>
+              <b>DC power bus</b><span>Regulation &amp; distribution</span>
+            </div>
+            <div class="path branch" aria-hidden="true"><i></i></div>
+            <div class="loads">
+              <div><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 11h6l9-5v20l-9-5H4zm6 0v10m13-10 6-2m-6 7h7m-7 5 6 2"/></svg><div><b>Electric propulsion</b><span>Power processor and ion or Hall thruster</span></div></div>
+              <div><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8a13 13 0 0 0 18 18L5 8Zm9 9 7-7m-7 16-2 4m-4 0h10M20 4a8 8 0 0 1 8 8"/><circle cx="21" cy="10" r="2"/></svg><b>Communications</b></div>
+              <div><svg class="symbol" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="8" width="26" height="19" rx="3"/><circle cx="16" cy="17.5" r="6"/><path d="M11 8V5h10v3M6 12h2"/></svg><b>Science instruments</b></div>
+            </div>
+          </div>
+          <div class="key"><span>Heat</span><span>Electrical power</span></div>
+          <figcaption>
+            <div aria-live="polite" aria-atomic="true">
+              <p id="path-title">Radioisotope electric propulsion (REP)</p>
+              <small id="path-copy">A deep-space probe could use heat from natural decay to run instruments during cruise and power a small thruster for course changes.</small>
+            </div>
+            <button type="button" class="play interactive" id="flow-play" aria-label="Play energy flow">Play</button>
+          </figcaption>
+        </figure>
+        <noscript><p>In nuclear electric propulsion (NEP), a fission reactor could supply the heat for a higher-power vehicle such as an orbital tug.</p></noscript>
+        <p class="figure-note">The Sentinel render illustrates the converter’s role. The lines show energy paths only. Each heat source would require a separate integration and qualification program.</p>
+      </div>
+    </section>
+
+    <section class="block service solar" id="distance" aria-labelledby="solar-title">
+      <div class="wrap">
+        <div class="solar-head">
+          <div>
+            <p class="kicker">Why deep space?</p>
+            <h2 id="solar-title">Sunlight beyond Earth</h2>
+            <p class="intro">Distance changes how much sunlight reaches a spacecraft. Its instruments still need power to collect data and send it home.</p>
+          </div>
+          <div class="readings">
+            <div><span class="tiny">Distance to Sun</span><strong id="au">5.20 AU</strong></div>
+            <div><span class="tiny">Sunlight vs. Earth</span><strong id="flux">3.70%</strong></div>
+          </div>
+        </div>
+        <figure id="journey" class="journey reveal">
+          <div class="system-map">
+            <div class="flight" aria-hidden="true">
+              <div class="marker">
+                <svg viewBox="0 0 74 56">
+                  <defs><linearGradient id="trail"><stop stop-color="#047fff" stop-opacity="0"/><stop offset=".82" stop-color="#56dfff"/><stop offset="1" stop-color="white"/></linearGradient></defs>
+                  <path fill="url(#trail)" d="M1 23h30v10H1z"/>
+                  <g stroke="#bce6ff" stroke-width="1.3" fill="#35608b"><path d="M38 12h8v32h-8z"/><path d="M26 3h32v11H26zm0 39h32v11H26z"/><path d="M34 3v11m8-11v11m8-11v11M34 42v11m8-11v11m8-11v11" stroke-width=".8"/><path d="m27 21 9 3v8l-9 3z" fill="#6994b0"/><path d="M35 21h18l5 7-5 7H35z" fill="#e5ad60"/><path d="M40 21v14m5-14v14m5-14v14" stroke="#835d39"/><path d="M66 17q-18 11 0 22z" fill="#eee"/><path d="M65 28h7"/></g>
+                </svg>
+              </div>
+            </div>
+            <div class="planets" role="group" aria-label="Jump to a planet’s orbital distance">
+              <button type="button" data-au="1" aria-pressed="false"><span class="planet earth" aria-hidden="true"></span><b>Earth</b><small>100%</small></button>
+              <button type="button" data-au="1.524" aria-pressed="false"><span class="planet mars" aria-hidden="true"></span><b>Mars</b><small>43.1%</small></button>
+              <button type="button" data-au="5.20" aria-pressed="true"><span class="planet jupiter" aria-hidden="true"></span><b>Jupiter</b><small>3.70%</small></button>
+              <button type="button" data-au="9.537" aria-pressed="false"><span class="planet saturn" aria-hidden="true"></span><b>Saturn</b><small>1.10%</small></button>
+              <button type="button" data-au="19.19" aria-pressed="false"><span class="planet uranus" aria-hidden="true"></span><b>Uranus</b><small>0.272%</small></button>
+              <button type="button" data-au="30.07" aria-pressed="false"><span class="planet neptune" aria-hidden="true"></span><b>Neptune</b><small>0.111%</small></button>
+            </div>
+            <div class="track interactive">
+              <input type="range" min="0" max="500" step="1" id="distance-slider" value="200" aria-label="Spacecraft distance from the Sun" aria-valuetext="Jupiter, 5.20 AU, 3.70 percent of sunlight at Earth">
+            </div>
+          </div>
+          <figcaption>
+            <div>
+              <p id="area">At Jupiter, collecting the same amount of sunlight as at Earth takes about 27 times the area.</p>
+              <small class="interactive">Choose a planet or drag the slider. Planet sizes and spacing are schematic.</small>
+            </div>
+            <button class="play interactive" id="fly" type="button" aria-label="Play outward journey">Play</button>
+          </figcaption>
+        </figure>
+        <details class="fold">
+          <summary>How we calculate sunlight at each orbit</summary>
+          <p>One astronomical unit (AU) is approximately Earth’s average distance from the Sun. At a distance of <i>r</i> AU, sunlight per square metre is 1/<i>r</i>² of the value at 1 AU. The area comparison assumes the same orientation and no shadow. Electrical output also depends on panel efficiency and temperature. NASA’s Juno spacecraft used solar power at Jupiter.</p>
+          <p>We use rounded orbital distances and interpolate between the six reference points. The slider illustrates the inverse-square law, not a spacecraft trajectory. See <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">JPL orbital elements</a> and <a href="https://www.jpl.nasa.gov/edu/resources/lesson-plan/calculating-solar-power-in-space/">NASA’s solar power example</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block pale" id="uses" aria-labelledby="uses-title">
+      <div class="wrap">
+        <p class="kicker">Potential applications</p>
+        <h2 id="uses-title">Where persistent power could help</h2>
+        <p class="intro">A course correction, a lunar night and a year on the seafloor place very different demands on a power system. These six concepts show which loads we would evaluate in each setting.</p>
+        <div class="products scenes">
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge deep-space exploration concept" data-title="Deep-space exploration">
+              <picture><img src="assets/mission/probe.webp" width="620" height="412" alt="A probe with a large dish passes the cloud bands of Jupiter" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Deep-space exploration</h3>
+              <p>A probe could power its spectrometer and transmit observations between encounters with distant moons.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge electric propulsion concept" data-title="Electric propulsion">
+              <picture><img src="assets/mission/thrusters.webp" width="620" height="412" alt="Two electric thrusters firing next to a compact finned converter" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Electric propulsion</h3>
+              <p>During a long burn, a spacecraft must reserve power for navigation and communications before allocating the balance to thrust.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge orbital logistics concept" data-title="Orbital logistics">
+              <picture><img src="assets/mission/tug.webp" width="620" height="412" alt="A truss-mounted cargo tug carrying two payloads above Earth" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Orbital logistics</h3>
+              <p>A tug moving cargo between orbits could use sustained low thrust while keeping docking sensors and guidance systems online.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge lunar surface power concept" data-title="Lunar surface power">
+              <picture><img src="assets/mission/moon.webp" width="620" height="412" alt="Two linked habitat modules and a scientific station on the Moon" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Lunar surface power</h3>
+              <p>During the lunar night, a station could keep heaters, clocks and communications running while solar arrays are in darkness.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge planetary exploration concept" data-title="Planetary exploration">
+              <picture><img src="assets/mission/rover.webp" width="620" height="412" alt="A six-wheeled rover carries a camera mast over Martian terrain" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Planetary exploration</h3>
+              <p>A rover could recharge its batteries between drives and keep sampling instruments warm through a cold night.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button class="render" type="button" aria-label="Enlarge extreme environments concept" data-title="Extreme environments">
+              <picture><img src="assets/mission/ocean.webp" width="620" height="412" alt="A deep-ocean observatory illuminates the seafloor" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Extreme environments</h3>
+              <p>A seafloor observatory could record seismic activity and transmit data between research cruises. It would need its own heat source and a pressure-rated enclosure.</p>
+            </div>
+          </article>
+        </div>
+        <dialog id="viewer" aria-labelledby="viewer-name">
+          <div class="viewer-head"><strong id="viewer-name">TorrideX</strong><button type="button" id="close-viewer">Close</button></div>
+          <img id="viewer-image" alt="">
+          <p>Concept visualization</p>
+        </dialog>
+      </div>
+    </section>
+
+    <section class="block" id="engineering" aria-labelledby="engineering-title">
+      <div class="wrap split priorities">
+        <div>
+          <p class="kicker">Engineering priorities</p>
+          <h2 id="engineering-title">What would make a mission feasible?</h2>
+          <p class="intro">The first question is how much power the converter can deliver under load. Our planned bench test uses an electric heater and measures the power needed to sustain the plasma separately.</p>
+          <a class="textlink" href="index.html#validation">View the validation plan <span aria-hidden="true">→</span></a>
+        </div>
+        <dl class="explain">
+          <div><dt>Net electrical efficiency</dt><dd>What fraction of the heat entering the converter reaches the load as electricity after subtracting auxiliary demand?</dd></div>
+          <div><dt>System specific power (W/kg)</dt><dd>How many usable watts reach the bus per kilogram of the complete power system, including the heat source, shielding, radiators, structure and electronics?</dd></div>
+          <div><dt>Thermal management</dt><dd>How much radiator area would the spacecraft need to keep the collector cool while the emitter stays hot?</dd></div>
+          <div><dt>Long-term stability</dt><dd>How would material aging, thermal cycling and changes in the heat source affect the power available at the end of a mission?</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block pale" id="precedents" aria-labelledby="precedents-title">
+      <div class="wrap split references">
+        <div>
+          <p class="kicker">Engineering precedents</p>
+          <h2 id="precedents-title">Three approaches to electric propulsion</h2>
+          <p class="intro">These independent projects illustrate how a heat source, converter and thruster could work together. None used TorrideX hardware or validates its performance.</p>
+        </div>
+        <div>
+          <details class="fold">
+            <summary>TOPAZ II and NEPSTP</summary>
+            <p>The 1993 preliminary design for the Nuclear Electric Propulsion Space Test Program paired a 6 kW electric thermionic reactor with xenon thrusters. It is a useful precedent for studying thermionic conversion and propulsion in the same power budget.</p>
+            <p><a href="https://electricrocket.org/IEPC/IEPC1993-055.pdf">Read the NEPSTP design paper (PDF)</a></p>
+          </details>
+          <details class="fold">
+            <summary>NASA Centaur Orbiter study</summary>
+            <p>NASA’s mission study combined six proposed 150 W radioisotope generators with Hall thrusters in the 700 W class. The team considered Stirling conversion and examined whether a lightweight spacecraft could reach a distant minor planet.</p>
+            <p><a href="https://ntrs.nasa.gov/citations/20110008487">Read the COMPASS mission study</a></p>
+          </details>
+          <details class="fold">
+            <summary>NASA Space Reactor-1 Freedom</summary>
+            <p>NASA describes a planned mission using a fission reactor, a 20 kW electric closed Brayton cycle system and a 12 kW class Hall thruster. Its power conversion method differs from the thermionic approach under study at TorrideX.</p>
+            <p><a href="https://www.nasa.gov/mission/space-reactor-1-freedom/">View NASA’s mission overview</a></p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="block service invitation" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Work with TorrideX</p>
+          <h2 id="contact-title">What does your mission need to power?</h2>
+          <p class="intro">Share a non-confidential load profile, mass budget or thermal constraint. We welcome input from spacecraft, propulsion and power systems engineers.</p>
+        </div>
+        <div class="actions">
+          <a class="button blue" href="index.html#contact">Discuss a mission power budget</a>
+          <a class="textlink" href="index.html#pathways">All TorrideX applications <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="bottom-nav">
+        <a class="brand" href="index.html" aria-label="TorrideX home">TORRIDE<span>X</span></a>
+        <nav aria-label="Company policies"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="risks.html">R&amp;D Disclosures</a><a href="legal.html">Legal</a></nav>
+      </div>
+      <p>TorrideX is an early-stage research and development program. We have yet to measure loaded output, net power, efficiency or endurance on our own hardware. Any future work with regulated materials would require qualified partners, safety reviews and applicable approvals.</p>
+      <small>© 2027 Kulicage Dynamics LLC. All rights reserved.</small>
+    </div>
+  </footer>
+</body>
+</html>

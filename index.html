@@ -16,6 +16,12 @@
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
+  <style>
+    .mission-summary>p:not(.category){margin-bottom:10px}
+    .mission-link{display:flex;align-items:center;gap:8px;font-size:.965rem;line-height:1.4;font-weight:620;min-height:44px;margin-bottom:13px;text-decoration:none}
+    .mission-link:hover{text-decoration:underline}
+    .mission-link span{font-size:1.25rem}
+  </style>
   <noscript><style>.motion-row,.art-window canvas,.switcher,.play,.timeline,.rule,.menutoggle{display:none}.art-window noscript{display:block}.render{cursor:default}.enlarge{display:none}</style></noscript>
   <script src="assets/site.js" defer></script>
   <script src="assets/motion.js" defer></script>
@@ -243,13 +249,14 @@
           </article>
           <article class="product reveal">
             <button class="render" type="button" aria-label="Enlarge TorrideX Mission concept render" data-title="TorrideX Mission">
-              <picture><source srcset="assets/T_Power.webp" type="image/webp"><img src="assets/T_Power.png" width="1516" height="1038" alt="Ring-shaped Mission concept with an open segment exposing the inner structure" loading="lazy" decoding="async"></picture>
+              <picture><img src="assets/mission/orbiter.webp" width="792" height="602" alt="Concept spacecraft with a finned converter between its antenna and twin electric thrusters" loading="lazy" decoding="async"></picture>
               <span class="enlarge" aria-hidden="true"></span>
             </button>
-            <div class="product-text">
+            <div class="product-text mission-summary">
               <p class="category">Future application</p>
               <h3>TorrideX Mission</h3>
-              <p>Instruments for extreme environments, including aerospace, lunar and planetary missions, deep-ocean research and remote defense monitoring.</p>
+              <p>Power for deep-space probes, electric propulsion, lunar surface systems and instruments in extreme environments.</p>
+              <a class="mission-link" href="mission.html">Explore space applications <span aria-hidden="true">→</span></a>
               <details><summary>What needs testing</summary><p>Qualify the source, enclosure, heat rejection and electronics for the specific mission, including environmental exposure and endurance.</p></details>
             </div>
           </article>
