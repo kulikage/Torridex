@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TorrideX Sentinel | Compact Power for Remote Sensors</title>
+  <meta name="description" content="Explore the cylindrical TorrideX Sentinel concept for remote sensors and telemetry. Rotate the converter, trace the heat and charge paths and try a sensor power budget.">
+  <meta name="theme-color" content="#08121e">
+  <link rel="canonical" href="https://torridex.com/sentinel.html">
+  <meta property="og:title" content="TorrideX Sentinel | Compact Power for Remote Sensors">
+  <meta property="og:description" content="A cylindrical thermionic converter concept for instruments that are costly to reach. Explore the exterior, conversion principle and planned bench test.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://torridex.com/sentinel.html">
+  <meta property="og:image" content="https://torridex.com/assets/T_Small.png">
+  <meta property="og:image:alt" content="Cylindrical TorrideX Sentinel concept with silver longitudinal fins between dark end plates">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/mission.css">
+  <link rel="stylesheet" href="assets/sentinel.css">
+  <script src="assets/site.js?v=mission1" defer></script>
+  <script src="assets/sentinel.js" defer></script>
+  <noscript><style>.menutoggle,.interactive,.enlarge,.illustration,.load-tool{display:none!important}.render{cursor:default}.links{display:flex;flex-wrap:wrap;justify-content:center}.bar{height:auto;min-height:var(--bar)}@media(max-width:980px){.mast{position:relative}.bar{flex-wrap:wrap;padding-block:12px}.links{position:static;order:3;padding:0;gap:5px 14px}.links a{padding:4px 0}}</style></noscript>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <nav class="wrap bar" aria-label="Primary navigation">
+      <a class="brand" href="index.html" aria-label="TorrideX home">TORRIDE<span>X</span></a>
+      <button id="menu" class="menutoggle" type="button" aria-expanded="false" aria-controls="primary"><span class="hamburger" aria-hidden="true"></span><span class="sr">Menu</span></button>
+      <div class="links" id="primary">
+        <a href="#design">Design</a>
+        <a href="#conversion">Conversion</a>
+        <a href="#uses">Applications</a>
+        <a href="#load">Power demand</a>
+        <a href="#testing">Testing</a>
+      </div>
+      <a class="contact-link" href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap lead">
+        <div class="hero-copy">
+          <p class="kicker">TorrideX Sentinel</p>
+          <h1 id="headline">Power for<br><em>remote sensors</em></h1>
+          <p class="summary">Replacing one sensor battery can mean a long trip for a maintenance crew. Sentinel is a compact thermionic converter concept that could turn high-temperature process heat into DC power for the sensor and its radio.</p>
+          <div class="actions">
+            <a class="button blue" href="#design">Explore the design</a>
+            <a class="button outline" href="#uses">View applications</a>
+          </div>
+        </div>
+        <figure class="art">
+          <div class="turntable">
+            <video id="sentinel" width="900" height="620" poster="assets/sentinel/view.webp" aria-label="Rotating Sentinel concept showing the circular end plates and longitudinal fins" muted loop playsinline preload="none" disablepictureinpicture>
+              <source src="assets/sentinel/turn.mp4" type="video/mp4">
+              <img src="assets/sentinel/view.webp" alt="Cylindrical TorrideX Sentinel concept">
+            </video>
+          </div>
+          <figcaption class="motion-row interactive">
+            <span class="drag-hint" id="rotate-hint"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M12 2v5m0 10v5"/></svg>Drag to rotate</span>
+            <span class="rotors">
+              <button type="button" id="prev-angle" aria-label="Previous angle"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+              <button type="button" id="next-angle" aria-label="Next angle"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+            </span>
+            <button class="play" id="rotate" type="button" aria-label="Play Sentinel rotation">Play</button>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="wrap stage">
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="m3 10 13-7 13 7-13 7zM3 16l13 7 13-7M3 22l13 7 13-7"/></svg>
+          <div><p>Form factor</p><strong>Compact cylinder</strong></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="M11 3h10m-8 0v10L4.8 25A2.4 2.4 0 0 0 7 29h18a2.4 2.4 0 0 0 2.2-4L19 13V3M9 19h14"/><circle cx="16" cy="23" r="1"/><path d="M17 8h2"/></svg>
+          <div><p>First planned test</p><strong>Non-radioactive bench test</strong></div>
+        </div>
+        <div>
+          <svg viewBox="0 0 32 32" class="symbol" aria-hidden="true"><path d="M2 17h7l4-12 6 22 4-10h7"/></svg>
+          <div><p>Power under load</p><strong>Not yet measured</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="design" class="block" aria-labelledby="design-title">
+      <div class="wrap split inspection">
+        <div>
+          <p class="kicker">Exterior design</p>
+          <h2 id="design-title">A closer look at Sentinel</h2>
+          <p class="intro">A cylindrical body leaves room for cooling surfaces on every side. Sentinel uses that space for banks of straight fins between two circular end plates.</p>
+          <div class="view-select interactive" role="group" aria-label="Inspect the Sentinel exterior">
+            <button type="button" data-view="side" aria-pressed="true">Side view</button>
+            <button type="button" data-view="end" aria-pressed="false">End view</button>
+            <button type="button" data-view="detail" aria-pressed="false">Fin detail</button>
+          </div>
+          <p id="view-note" aria-live="polite">The fins run parallel to the cylinder’s axis. Straight rods span the space between the end plates, in the channels between fin banks.</p>
+        </div>
+        <figure class="study reveal">
+          <button type="button" class="render" id="study-zoom" aria-label="Enlarge Sentinel side view" data-title="TorrideX Sentinel · Side view">
+            <picture><img id="study-image" src="assets/sentinel/side.webp" width="900" height="620" alt="Side view of the cylindrical module with banks of silver fins and straight rods between two dark end plates" decoding="async"></picture>
+            <span class="enlarge" aria-hidden="true"></span>
+          </button>
+          <figcaption>Concept rendering <span>Exterior only · Not to scale</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block service" id="conversion" aria-labelledby="conversion-title">
+      <div class="wrap split principle">
+        <div>
+          <p class="kicker">Plasma-assisted conversion</p>
+          <h2 id="conversion-title">How heat could power a sensor</h2>
+          <p class="intro">The emitter needs to stay hot enough to release electrons while the collector stays cooler. The cylinder has to support both conditions at once.</p>
+          <dl class="explain">
+            <div><dt>Release electrons</dt><dd>Heat gives electrons enough energy to leave the emitter. As they build up in the gap, their negative charge can push other electrons back.</dd></div>
+            <div><dt>Collect charge</dt><dd>Positive ions in a low-pressure plasma can partly offset that charge. Electrons that reach the collector can return to the emitter through an external circuit, powering a load.</dd></div>
+            <div><dt>Remove heat</dt><dd>The collector must shed heat. Fins give the housing more surface area, but the cooling method depends on where the module operates.</dd></div>
+          </dl>
+        </div>
+        <figure class="device illustration reveal">
+          <div class="device-bar">
+            <span class="tiny">Radial concept</span>
+            <div class="switcher" role="group" aria-label="Select a process to illustrate">
+              <button type="button" data-mode="charge" aria-pressed="true">Charge</button>
+              <button type="button" data-mode="heat" aria-pressed="false">Heat</button>
+            </div>
+          </div>
+          <canvas id="section-view" width="1000" height="760" role="img" aria-label="Conceptual end view with a hot emitter, a gap with electrons and positive ions, a cooler collector and eight banks of external fins."></canvas>
+          <div class="legend" id="charge-legend"><span>Electrons</span><span>Positive ions</span></div>
+          <div class="legend" id="heat-legend" hidden><span>Heat input</span><span>Heat rejection</span></div>
+          <figcaption>
+            <div>
+              <p id="process-copy" aria-live="polite">Electrons cross the gap from the hot emitter to the cooler collector.</p>
+              <small>Illustration only. The internal layout and particle paths are schematic.</small>
+            </div>
+            <button type="button" id="process-play" aria-label="Play conversion animation" class="play">Play</button>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block pale" id="uses" aria-labelledby="uses-title">
+      <div class="wrap">
+        <p class="kicker">Potential applications</p>
+        <h2 id="uses-title">Where a service visit is difficult</h2>
+        <p class="intro">Our first application is a monitoring station near a source of high-temperature process heat. These concept renders also explore two longer-term possibilities.</p>
+        <div class="products scenes">
+          <article class="product reveal">
+            <button type="button" class="render" aria-label="Enlarge industrial monitoring concept" data-title="Industrial monitoring">
+              <picture><img src="assets/sentinel/plant.webp" width="1536" height="1024" alt="Sentinel concept on a support beside insulated process piping and a sensor enclosure" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Industrial monitoring</h3>
+              <p>A sensor could track pipe temperature and report changes to a control room. The first site check is whether enough heat reaches the converter during normal operation.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button type="button" class="render" aria-label="Enlarge polar telemetry concept" data-title="Polar telemetry">
+              <picture><img src="assets/sentinel/ice.webp" width="1536" height="1024" alt="A weather station with the cylindrical module inside an open equipment cabinet in a snowy valley" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Polar telemetry</h3>
+              <p>A weather station could record wind speed between service visits. It would need a dedicated heat source and a way to keep snow and ice clear of the cooling surfaces.</p>
+            </div>
+          </article>
+          <article class="product reveal">
+            <button type="button" class="render" aria-label="Enlarge lunar instruments concept" data-title="Lunar instruments">
+              <picture><img src="assets/sentinel/lunar.webp" width="1536" height="1024" alt="A lunar instrument platform carries a finned module below its antenna" loading="lazy" decoding="async"></picture>
+              <span class="enlarge" aria-hidden="true"></span>
+            </button>
+            <div class="product-text">
+              <h3>Lunar instruments</h3>
+              <p>A seismic station could keep listening through the lunar night. A lunar system would need an independent heat source and enough radiator area to reject heat in vacuum.</p>
+            </div>
+          </article>
+        </div>
+        <a class="textlink" href="mission.html">Explore space applications with TorrideX Mission <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="block" id="load" aria-labelledby="load-title">
+      <div class="wrap">
+        <p class="kicker">Sensor power budget</p>
+        <h2 id="load-title">How much power does a sensor need?</h2>
+        <p class="intro">Consider a sensor that draws 0.5 W continuously. Its radio switches on for five seconds per report. Sending reports less often reduces daily energy use, but the power needed during each transmission stays the same.</p>
+        <figure class="device load-tool reveal">
+          <div class="controls">
+            <div>
+              <label for="interval">Time between reports <output for="interval" id="interval-value">60 s</output></label>
+              <input id="interval" type="range" value="60" min="15" max="300" step="15">
+            </div>
+            <div>
+              <label for="radio">Extra radio power <output for="radio" id="radio-value">8 W</output></label>
+              <input id="radio" type="range" value="8" min="1" max="20" step="1">
+            </div>
+            <button type="button" id="reset-load">Reset</button>
+          </div>
+          <div class="instrument">
+            <div class="trace">
+              <span class="tiny">Five minutes of sensor activity</span>
+              <canvas id="demand" role="img" aria-label="Five minutes of power demand with five-second radio transmissions"></canvas>
+              <div class="legend"><span>Power demand</span><span>Average</span></div>
+            </div>
+            <dl id="totals" aria-live="polite" aria-atomic="true">
+              <div><dt>Peak demand</dt><dd id="peak">8.5 W</dd></div>
+              <div><dt>Average demand</dt><dd id="mean">1.17 W</dd></div>
+              <div><dt>Daily energy</dt><dd id="energy">28 Wh</dd></div>
+            </dl>
+          </div>
+          <figcaption>
+            <div><p id="load-note">The radio transmits for 5 seconds every minute.</p>
+              <small>Illustrative sensor demand only. These figures do not represent Sentinel output.</small>
+            </div>
+            <button type="button" id="trace-play" class="play" aria-label="Play load animation">Play</button>
+          </figcaption>
+        </figure>
+        <noscript><p>With an additional 8 W for five seconds every minute, the sensor and radio together draw 8.5 W at peak, about 1.17 W on average and 28 Wh per day.</p></noscript>
+        <details class="fold calculation">
+          <summary>How the example works</summary>
+          <p>Average demand equals 0.5 W plus the extra radio power multiplied by the fraction of time spent transmitting. That fraction is five seconds divided by the reporting interval in seconds. Daily energy equals the unrounded average multiplied by 24 hours.</p>
+          <p>A steady source that covers the average may still need a battery or capacitor to handle the peak. A complete design would also account for conversion losses, auxiliary power, storage losses and operating margin.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="block pale" id="testing" aria-labelledby="testing-title">
+      <div class="wrap split priorities">
+        <div>
+          <p class="kicker">Development path</p>
+          <h2 id="testing-title">From a flat test cell to a cylinder</h2>
+          <p class="intro">We plan to test the conversion principle first on an electrically heated, non-radioactive bench. Flat electrodes let us compare output with and without plasma at matched temperatures.</p>
+          <p>We’ll subtract the power needed to sustain the plasma and check whether any gain exceeds measurement uncertainty. A cylindrical module would then need separate tests for temperature uniformity, cooling and durability.</p>
+          <a class="textlink" href="index.html#validation">View the validation plan <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="sources">
+          <h3>Which heat sources could work?</h3>
+          <p>Each source would need its own thermal interface. Sentinel-R and Sentinel-F are research concepts. Neither has a rated output or a qualified design.</p>
+          <details class="fold" open>
+            <summary>Industrial process heat</summary>
+            <p>We would measure temperature and heat flow over the full operating cycle, including shutdowns. A site also needs a way to keep the collector cool.</p>
+          </details>
+          <details class="fold">
+            <summary>Sentinel-R · Radioisotope heat</summary>
+            <p>Natural decay could provide heat for a remote instrument over a long deployment. A study would need to account for declining heat output, shielding and the mass of the complete system.</p>
+          </details>
+          <details class="fold">
+            <summary>Sentinel-F · Fission heat</summary>
+            <p>A reactor could supply heat for a larger power system. Integrating the converter would require a separate design for heat transfer, cooling, shielding and controls. The renders show the converter alone. A complete reactor system would have a different size and layout.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="block service invitation" aria-labelledby="contact-title">
+      <div class="wrap">
+        <div>
+          <p class="kicker">Work with TorrideX</p>
+          <h2 id="contact-title">What does your sensor need?</h2>
+          <p class="intro">Share the available heat, the sensor’s usual and peak power demand, and how often a crew visits the site. A non-confidential description is enough to start.</p>
+        </div>
+        <div class="actions">
+          <a class="button blue" href="index.html#contact">Discuss a monitoring site</a>
+          <a class="textlink" href="index.html#pathways">All three device concepts <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <dialog id="viewer" aria-labelledby="viewer-name">
+      <div class="viewer-head"><strong id="viewer-name">TorrideX</strong><button type="button" aria-label="Close image" id="close-viewer">Close</button></div>
+      <img id="viewer-image" alt="">
+      <p>Concept rendering</p>
+    </dialog>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <div class="bottom-nav">
+        <a class="brand" href="index.html" aria-label="TorrideX home">TORRIDE<span>X</span></a>
+        <nav aria-label="Company policies"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="risks.html">R&amp;D Disclosures</a><a href="legal.html">Legal</a></nav>
+      </div>
+      <p>TorrideX is an early-stage research and development program. We have yet to measure loaded output, net power, efficiency or endurance on our own hardware. Any future work with regulated materials would require qualified partners, safety reviews and applicable approvals.</p>
+      <small>© 2027 Kulicage Dynamics LLC. All rights reserved.</small>
+    </div>
+  </footer>
+</body>
+</html>
