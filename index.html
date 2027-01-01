@@ -12,15 +12,27 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://torridex.com/">
   <meta property="og:image" content="https://torridex.com/assets/T_Power.png">
-  <meta property="og:image:alt" content="Concept render of the TorrideX Mission configuration">
+  <meta property="og:image:alt" content="Concept render of the toroidal TorrideX Power configuration">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="font" type="font/woff2" href="assets/inter.woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css">
   <style>
-    .mission-summary>p:not(.category){margin-bottom:10px}
-    .mission-link{display:flex;align-items:center;gap:8px;font-size:.965rem;line-height:1.4;font-weight:620;min-height:44px;margin-bottom:13px;text-decoration:none}
-    .mission-link:hover{text-decoration:underline}
-    .mission-link span{font-size:1.25rem}
+    .mission-feature{display:grid;grid-template-columns:minmax(165px,20%) 1fr auto;align-items:center;gap:clamp(20px,3vw,44px);padding:22px clamp(24px,3.2vw,48px) 22px 20px;margin-top:clamp(32px,4vw,56px);border-radius:17px;background:var(--navy);color:white}
+    .mission-feature img{width:100%;mask-image:radial-gradient(ellipse 57% 55%,black 78%,transparent)}
+    .mission-feature .kicker{color:var(--sky)}
+    .mission-feature h3{margin:8px 0;font-size:clamp(1.5rem,2.1vw,1.94rem)}
+    .mission-feature p:last-child{color:#c3d1e0;max-width:36rem;line-height:1.55}
+    .mission-feature a{line-height:1.35;text-align:center}
+    @media(max-width:880px){
+      .mission-feature{grid-template-columns:30% 1fr;gap:16px 22px;padding:24px}
+      .mission-feature img{grid-row:span 2}
+      .mission-feature a{justify-self:start}
+    }
+    @media(max-width:580px){
+      .mission-feature{grid-template-columns:1fr;gap:14px;padding:20px}
+      .mission-feature img{grid-row:auto;width:min(68%,220px);justify-self:center}
+      .mission-feature a{justify-self:stretch;padding:10px}
+    }
   </style>
   <noscript><style>.motion-row,.art-window canvas,.switcher,.play,.timeline,.rule,.menutoggle{display:none}.art-window noscript{display:block}.render{cursor:default}.enlarge{display:none}</style></noscript>
   <script src="assets/site.js" defer></script>
@@ -59,7 +71,7 @@
         <figure class="art" aria-label="TorrideX concept illustration">
           <div class="art-window">
             <canvas id="torus" aria-describedby="ring-caption" role="img" aria-label="An abstract ring of orange and blue strands. Decorative artwork independent of the device geometry."></canvas>
-            <noscript><img src="assets/T_Power.png" alt="TorrideX Mission concept render"></noscript>
+            <noscript><img src="assets/T_Power.png" alt="Toroidal TorrideX Power concept render"></noscript>
           </div>
           <figcaption class="motion-row" id="ring-caption">
             <span class="drag-hint"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5"/><path d="M12 2v5m0 10v5"/></svg>Drag to rotate</span>
@@ -232,8 +244,8 @@
     <section class="block pale" id="pathways">
       <div class="wrap">
         <p class="kicker">Product pathways</p>
-        <h2>One conversion core, three applications</h2>
-        <p class="intro">These concept renders explore where the same core might work after laboratory testing. Each application needs its own heat source, integration plan and qualification program.</p>
+        <h2>One conversion core, three device concepts</h2>
+        <p class="intro">These three designs share the same thermionic conversion principle. Each would need a suitable heat source, an integration plan and a qualification program.</p>
         <div class="products">
           <article class="product reveal">
             <button class="render" type="button" aria-label="Enlarge TorrideX Sentinel concept render" data-title="TorrideX Sentinel">
@@ -248,16 +260,15 @@
             </div>
           </article>
           <article class="product reveal">
-            <button class="render" type="button" aria-label="Enlarge TorrideX Mission concept render" data-title="TorrideX Mission">
-              <picture><img src="assets/mission/orbiter.webp" width="792" height="602" alt="Concept spacecraft with a finned converter between its antenna and twin electric thrusters" loading="lazy" decoding="async"></picture>
+            <button class="render" type="button" aria-label="Enlarge TorrideX Power concept render" data-title="TorrideX Power">
+              <picture><source srcset="assets/T_Power.webp" type="image/webp"><img src="assets/T_Power.png" width="1516" height="1038" alt="Toroidal Power concept with an open segment exposing the inner structure" loading="lazy" decoding="async"></picture>
               <span class="enlarge" aria-hidden="true"></span>
             </button>
-            <div class="product-text mission-summary">
-              <p class="category">Future application</p>
-              <h3>TorrideX Mission</h3>
-              <p>Power for deep-space probes, electric propulsion, lunar surface systems and instruments in extreme environments.</p>
-              <a class="mission-link" href="mission.html">Explore space applications <span aria-hidden="true">→</span></a>
-              <details><summary>What needs testing</summary><p>Qualify the source, enclosure, heat rejection and electronics for the specific mission, including environmental exposure and endurance.</p></details>
+            <div class="product-text">
+              <p class="category">Higher-power concept</p>
+              <h3>TorrideX Power</h3>
+              <p>A toroidal design for autonomous platforms, remote infrastructure and aerospace systems with higher power demands.</p>
+              <details><summary>What needs testing</summary><p>Check temperature uniformity around the ring, heat rejection and net electrical output under load as the converter scales up.</p></details>
             </div>
           </article>
           <article class="product reveal">
@@ -273,6 +284,15 @@
             </div>
           </article>
         </div>
+        <aside class="mission-feature" id="mission" aria-labelledby="mission-title">
+          <img src="assets/mission/orbiter.webp" width="792" height="602" alt="Spacecraft concept with twin electric thrusters" loading="lazy" decoding="async">
+          <div>
+            <p class="kicker">Space applications</p>
+            <h3 id="mission-title">TorrideX Mission</h3>
+            <p>How could a spacecraft power its instruments and electric thrusters far from the Sun?</p>
+          </div>
+          <a class="button blue" href="mission.html">Explore Mission <span aria-hidden="true">→</span></a>
+        </aside>
         <dialog id="viewer" aria-labelledby="viewer-name">
           <div class="viewer-head"><strong id="viewer-name">TorrideX</strong><button type="button" aria-label="Close image" id="close-viewer">Close</button></div>
           <img id="viewer-image" alt="">
